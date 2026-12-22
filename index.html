@@ -3,69 +3,117 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1622">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>🎄 TrP Manager — Новый год</title>
+<meta name="theme-color" content="#eef4fb">
+<title>🎄 TrP Manager</title>
 <style>
 :root{
-  --bg:#050810; --c:#101826; --c2:#162235; --l:#26354a;
-  --gold:#fbbf24; --red:#e11d48; --green:#16a34a; --ice:#38bdf8;
-  --t:#f1f5f9; --m:#94a3b8;
+  --bg:#eef4fb; --card:#ffffff; --ink:#0f172a; --muted:#64748b;
+  --blue:#1d4ed8; --blue-soft:#dbeafe;
+  --pine:#166534; --pine-soft:#dcfce7;
+  --gold:#d97706; --gold-soft:#fef3c7;
+  --red:#dc2626; --red-soft:#fee2e2;
+  --border:#cbd5e1; --shadow:0 8px 24px rgba(15,23,42,.08);
 }
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:Inter,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body{
   background:
-    radial-gradient(800px 400px at 20% 0%, rgba(225,29,72,.18), transparent 60%),
-    radial-gradient(800px 400px at 80% 100%, rgba(22,163,74,.16), transparent 60%),
+    radial-gradient(900px 400px at 15% 0%, rgba(22,163,74,.12), transparent 60%),
+    radial-gradient(900px 400px at 85% 100%, rgba(29,78,216,.10), transparent 60%),
     var(--bg);
-  color:var(--t); min-height:100vh; padding-bottom:74px; overflow-x:hidden;
+  color:var(--ink); min-height:100vh;
 }
-/* Гирлянда сверху */
-.garland{position:fixed;top:0;left:0;right:0;height:18px;z-index:200;display:flex;justify-content:space-around;align-items:flex-start;pointer-events:none}
-.garland span{width:10px;height:10px;border-radius:50%;margin-top:4px;box-shadow:0 0 12px 4px currentColor;animation:blink 1.4s infinite alternate}
-.garland span:nth-child(odd){color:#fbbf24;background:#fbbf24}
-.garland span:nth-child(even){color:#ef4444;background:#ef4444}
-.garland span:nth-child(3n){color:#22c55e;background:#22c55e}
-.garland span:nth-child(4n){color:#38bdf8;background:#38bdf8}
-@keyframes blink{0%{opacity:.35;transform:scale(.8)}100%{opacity:1;transform:scale(1.15)}}
-/* Снег */
 #snow{position:fixed;inset:0;pointer-events:none;z-index:1}
-.hero{position:relative;height:165px;background:linear-gradient(180deg,rgba(5,8,16,.25),rgba(5,8,16,.96)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Kazan_Kremlin_2016.jpg?width=1000") center/cover;border-bottom:1px solid var(--l);margin-top:14px}
-.hero div{position:relative;z-index:2;padding:16px;display:flex;justify-content:space-between;align-items:flex-start}
-.hero h1{font-size:19px;font-weight:900;text-shadow:0 2px 10px rgba(0,0,0,.7)}
-.hero p{font-size:11px;color:#dbeafe}
-.wrap{padding:12px 14px;position:relative;z-index:2}
-.card{background:linear-gradient(180deg,rgba(22,34,53,.95),rgba(16,24,38,.95));border:1px solid var(--l);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.card h3{font-size:13px;margin-bottom:10px;color:var(--gold);display:flex;gap:6px;align-items:center}
-.btn{display:inline-block;background:linear-gradient(90deg,var(--green),#059669);color:#fff;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:700;font-size:13px;text-decoration:none;text-align:center;box-shadow:0 4px 14px rgba(22,163,74,.35)}
-.btn.sec{background:#1e293b;border:1px solid var(--l);box-shadow:none}
-.btn.dng{background:linear-gradient(90deg,var(--red),#be123c);box-shadow:0 4px 14px rgba(225,29,72,.35)}
-.btn.gold{background:linear-gradient(90deg,var(--gold),#f59e0b);color:#111;box-shadow:0 4px 14px rgba(251,191,36,.35)}
-.btn.s{padding:7px 10px;font-size:12px;border-radius:8px}
-.btn.wide{width:100%;margin-top:6px}
-input,textarea,select{width:100%;background:#0b1220;border:1px solid var(--l);color:#fff;border-radius:10px;padding:10px;font-size:13px;margin-bottom:8px;outline:none}
-input:focus,textarea:focus{border-color:var(--gold)}
-.st{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #223047;font-size:13px;gap:8px}.st:last-child{border:0}
-.bd{background:#1e2a42;color:var(--ice);padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;white-space:nowrap}
-.sm{font-size:11px;color:var(--m)}
+.garland{position:fixed;top:0;left:0;right:0;height:16px;z-index:300;display:flex;justify-content:space-around;pointer-events:none}
+.garland span{width:9px;height:9px;border-radius:50%;margin-top:3px;box-shadow:0 0 10px 3px currentColor;animation:blink 1.6s infinite alternate}
+.garland span:nth-child(3n){color:#f59e0b;background:#f59e0b}
+.garland span:nth-child(3n+1){color:#16a34a;background:#16a34a}
+.garland span:nth-child(3n+2){color:#dc2626;background:#dc2626}
+@keyframes blink{0%{opacity:.35;transform:scale(.85)}100%{opacity:1;transform:scale(1.1)}}
+
+.shell{position:relative;z-index:2;display:grid;grid-template-columns:240px 1fr;min-height:100vh;padding-top:14px}
+@media(max-width:860px){.shell{grid-template-columns:1fr;padding-bottom:70px}}
+
+.sidebar{background:#ffffffcc;backdrop-filter:blur(10px);border-right:1px solid var(--border);padding:16px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:14px;height:calc(100vh - 14px)}
+@media(max-width:860px){
+  .sidebar{position:fixed;bottom:0;left:0;right:0;top:auto;height:64px;flex-direction:row;border-right:0;border-top:1px solid var(--border);padding:4px 6px calc(4px + env(safe-area-inset-bottom));overflow-x:auto;z-index:200;gap:2px}
+  .sidebar .brand{display:none}
+  .nav-btn{flex-direction:column;font-size:10px;gap:2px;padding:4px 8px;min-width:54px;border-radius:10px}
+  .nav-btn i{font-size:18px}
+}
+.brand{padding:6px 8px 14px;border-bottom:1px dashed var(--border);margin-bottom:8px}
+.brand h1{font-size:16px;color:var(--pine);display:flex;align-items:center;gap:6px}
+.brand p{font-size:11px;color:var(--muted);margin-top:2px}
+.nav-btn{display:flex;align-items:center;gap:10px;background:transparent;border:0;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:600;color:#334155;cursor:pointer;text-align:left;white-space:nowrap}
+.nav-btn i{font-style:normal;font-size:16px}
+.nav-btn:hover{background:#f1f5f9}
+.nav-btn.on{background:var(--pine-soft);color:var(--pine)}
+
+.main{padding:0 20px 40px;min-width:0}
+@media(max-width:860px){.main{padding:0 12px 24px}}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#ffffffd9;backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:16px;padding:12px 16px;margin-bottom:16px;box-shadow:var(--shadow);flex-wrap:wrap}
+.topbar .title h2{font-size:18px;color:var(--ink)}
+.topbar .title p{font-size:12px;color:var(--muted)}
+.userchip{display:flex;align-items:center;gap:10px;background:#f8fafc;border:1px solid var(--border);border-radius:99px;padding:4px 12px 4px 6px;font-size:12px}
+.userchip img{width:28px;height:28px;border-radius:50%}
+.badge-role{background:var(--gold-soft);color:var(--gold);font-weight:700;padding:2px 7px;border-radius:6px;font-size:10px}
+.xmas-strip{background:linear-gradient(90deg,var(--pine),#15803d,var(--blue));color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:600;box-shadow:var(--shadow)}
+.xmas-strip small{font-weight:400;opacity:.9}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:8px}}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.stat .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.stat .val{font-size:22px;font-weight:800;margin-top:4px;color:var(--ink)}
+.stat.green{border-left:4px solid var(--pine)}
+.stat.blue{border-left:4px solid var(--blue)}
+.stat.gold{border-left:4px solid var(--gold)}
+.stat.red{border-left:4px solid var(--red)}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h3{font-size:14px;margin-bottom:12px;color:var(--ink);display:flex;align-items:center;gap:8px;border-bottom:1px solid #e2e8f0;padding-bottom:8px}
+.card h3 span.tag{margin-left:auto;font-size:10px;color:var(--muted);font-weight:500}
+
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #eef2f7;font-size:13px}
+.row:last-child{border:0}
+.pill{background:#f1f5f9;color:#334155;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600}
+.pill.ok{background:var(--pine-soft);color:var(--pine)}
+.pill.warn{background:var(--gold-soft);color:var(--gold)}
+.pill.bad{background:var(--red-soft);color:var(--red)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:700;font-size:13px;box-shadow:0 4px 12px rgba(29,78,216,.2)}
+.btn:hover{filter:brightness(1.06)}
+.btn.grn{background:var(--pine);box-shadow:0 4px 12px rgba(22,163,74,.2)}
+.btn.gold{background:var(--gold);box-shadow:0 4px 12px rgba(217,119,6,.25)}
+.btn.red{background:var(--red);box-shadow:0 4px 12px rgba(220,38,38,.2)}
+.btn.sec{background:#f1f5f9;color:#334155;border:1px solid var(--border);box-shadow:none}
+.btn.sm{padding:6px 10px;font-size:12px;border-radius:8px}
+.btn.wide{width:100%}
+
+input,select,textarea{width:100%;background:#f8fafc;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:9px 11px;font-size:13px;margin-bottom:8px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);background:#fff}
+label.mini{font-size:11px;color:var(--muted);display:block;margin-bottom:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+
+.table{width:100%;border-collapse:collapse;font-size:12.5px}
+.table th{text-align:left;color:var(--muted);font-size:11px;font-weight:600;padding:6px 8px;border-bottom:1px solid var(--border)}
+.table td{padding:8px;border-bottom:1px solid #eef2f7}
+
+#gate{position:relative;z-index:3;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{background:#ffffffeb;backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:20px;padding:26px;max-width:380px;width:100%;box-shadow:0 20px 60px rgba(15,23,42,.12);text-align:center}
+.login-card h1{font-size:22px;color:var(--pine);margin-bottom:4px}
+.login-card .sub{font-size:12px;color:var(--muted);margin-bottom:18px}
+.login-card .newyear{background:linear-gradient(90deg,var(--pine),var(--blue));color:#fff;border-radius:12px;padding:8px;font-size:12px;font-weight:600;margin-bottom:16px}
+
 .hd{display:none!important}
-.tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(8,13,22,.97);border-top:1px solid var(--l);display:flex;justify-content:space-around;padding:6px 0 calc(6px + env(safe-area-inset-bottom));z-index:100;backdrop-filter:blur(12px)}
-.tabs button{background:0;border:0;color:var(--m);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;cursor:pointer;min-width:44px}
-.tabs button i{font-size:17px;font-style:normal}
-.tabs button.on{color:var(--gold);transform:translateY(-2px);transition:.2s}
-.ts{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#162235;border:1px solid var(--gold);padding:9px 16px;border-radius:10px;font-size:12px;font-weight:600;z-index:999;opacity:0;transition:.2s;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
-.ts.sh{opacity:1}
-.lb{text-align:center;padding:44px 20px;position:relative;z-index:3}
-.lb h2{margin-bottom:10px;font-size:22px;color:var(--gold);text-shadow:0 0 18px rgba(251,191,36,.4)}
-.lb p{color:var(--m);font-size:13px;margin-bottom:16px}
-.ub{display:flex;align-items:center;gap:8px;background:rgba(16,24,38,.9);border:1px solid var(--l);padding:4px 10px;border-radius:99px;font-size:11px}
-.ub img{width:24px;height:24px;border-radius:50%}
-.overlay{position:fixed;inset:0;background:rgba(3,6,12,.96);z-index:500;display:none;align-items:center;justify-content:center;padding:20px}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 16px;border-radius:10px;font-size:12.5px;font-weight:600;z-index:999;opacity:0;transition:.2s;pointer-events:none;max-width:92vw;text-align:center}
+.toast.on{opacity:1}
+.xp{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:6px 0}
+.xp i{display:block;height:100%;background:linear-gradient(90deg,var(--pine),var(--blue))}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);z-index:500;display:none;align-items:center;justify-content:center;padding:20px}
 .overlay.on{display:flex}
-.ov{background:var(--c2);border:1px solid var(--gold);border-radius:18px;padding:24px;max-width:340px;width:100%;text-align:center;box-shadow:0 0 40px rgba(251,191,36,.2)}
-.xp{height:7px;background:#1e2a42;border-radius:99px;overflow:hidden;margin:8px 0}.xp i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red))}
-.login-box{max-width:320px;margin:0 auto;background:rgba(16,24,38,.92);border:1px solid var(--l);border-radius:18px;padding:20px;box-shadow:0 0 40px rgba(56,189,248,.08)}
+.ov{background:#fff;border:1px solid var(--border);border-radius:18px;padding:24px;max-width:340px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.2)}
 </style>
 </head>
 <body>
@@ -73,357 +121,476 @@ input:focus,textarea:focus{border-color:var(--gold)}
 <canvas id="snow"></canvas>
 <div class="garland" id="garland"></div>
 
-<div id="gate" class="lb">
-  <h2>🎄 TrP Manager</h2>
-  <p>❄️ Новогодняя панель управления ботом ❄️</p>
-  <div class="login-box">
+<div id="gate">
+  <div class="login-card">
+    <div class="newyear">🎄 С Новым годом! Панель TrP Manager</div>
+    <h1>🎄 TrP Manager</h1>
+    <div class="sub">Управление сообществом и ботом</div>
+    <label class="mini">Логин</label>
     <input id="lg" placeholder="Логин" value="157">
+    <label class="mini">Пароль</label>
     <input id="pw" type="password" placeholder="Пароль">
-    <button class="btn gold wide" onclick="doLogin()">🎁 Войти</button>
-    <div class="sm" style="margin-top:12px">Доступ только для владельца</div>
+    <button class="btn wide grn" onclick="doLogin()">Войти в панель</button>
+    <div style="font-size:11px;color:var(--muted);margin-top:12px">Доступ только для владельца</div>
   </div>
 </div>
 
-<div id="app" class="hd">
-  <div class="hero"><div>
-    <div><h1>🎄 TrP Manager</h1><p id="sub">Новогодняя панель</p></div>
-    <div id="ub"></div>
-  </div></div>
+<div id="app" class="shell hd">
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>🎄 TrP Manager</h1>
+      <p>❄️ Новогодняя панель</p>
+    </div>
+    <button class="nav-btn on" data-t="dash"><i>📊</i>Обзор</button>
+    <button class="nav-btn" data-t="shifts"><i>🚀</i>Смены</button>
+    <button class="nav-btn" data-t="event"><i>🎊</i>Ивенты</button>
+    <button class="nav-btn" data-t="shop"><i>💰</i>Экономика</button>
+    <button class="nav-btn" data-t="mod"><i>🛡️</i>Модерация</button>
+    <button class="nav-btn" data-t="profile"><i>⭐</i>Профиль</button>
+    <button class="nav-btn" data-t="owner"><i>⚙️</i>Владелец</button>
+    <button class="nav-btn" data-t="music"><i>🎵</i>Музыка</button>
+  </aside>
 
-  <div class="wrap">
-    <section id="s-shifts">
-      <div class="card"><h3>🚀 Твоя смена</h3><div id="smine">…</div>
+  <main class="main">
+    <div class="topbar">
+      <div class="title">
+        <h2 id="pageTitle">📊 Обзор</h2>
+        <p id="pageSub">Сводка по сообществу и активным сменам</p>
+      </div>
+      <div class="userchip" id="userChip"></div>
+    </div>
+
+    <div class="xmas-strip">
+      <span>🎄 С Новым годом! Зимняя панель управления TrP</span>
+      <small id="todayStr"></small>
+    </div>
+
+    <!-- ОБЗОР -->
+    <section id="t-dash">
+      <div class="grid">
+        <div class="stat green"><div class="lbl">На смене</div><div class="val" id="dActive">0</div></div>
+        <div class="stat blue"><div class="lbl">Мой баланс</div><div class="val" id="dMoney">0 ₽</div></div>
+        <div class="stat gold"><div class="lbl">Уровень</div><div class="val" id="dLvl">1</div></div>
+        <div class="stat red"><div class="lbl">Варнов</div><div class="val" id="dWarns">0</div></div>
+      </div>
+      <div class="card">
+        <h3>📋 Последние смены <span class="tag">история</span></h3>
+        <div id="dashHist">…</div>
+      </div>
+      <div class="card">
+        <h3>👥 Активные смены</h3>
+        <div id="dashActive">…</div>
+      </div>
+    </section>
+
+    <!-- СМЕНЫ -->
+    <section id="t-shifts" class="hd">
+      <div class="card">
+        <h3>🚀 Управление сменой</h3>
+        <div id="smine">…</div>
         <div id="sform" class="hd">
-          <input id="sn" placeholder="Ник"><input id="sr" placeholder="Роль"><input id="sc" placeholder="Город">
-          <button class="btn wide" onclick="sStart()">🚀 Начать смену</button>
+          <div class="two">
+            <div><label class="mini">Ник</label><input id="sn" placeholder="Ник"></div>
+            <div><label class="mini">Роль</label><input id="sr" placeholder="Водитель"></div>
+          </div>
+          <label class="mini">Город</label><input id="sc" placeholder="Казань / Томск">
+          <button class="btn grn wide" onclick="sStart()">🚀 Начать смену</button>
         </div>
-        <button class="btn dng wide" onclick="sEnd()">✅ Закончить</button>
+        <button class="btn red wide" onclick="sEnd()" style="margin-top:8px">✅ Закончить смену</button>
       </div>
-      <div class="card"><h3>👥 На смене</h3><div id="sact">…</div></div>
-      <div class="card"><h3>📋 История</h3><div id="shist">…</div></div>
-    </section>
-
-    <section id="s-shop" class="hd">
-      <div class="card"><h3>💰 Баланс</h3><div id="ebal">…</div></div>
-      <div class="card"><h3>🎁 Магазин</h3><div id="sg"></div></div>
-      <div class="card"><h3>🏆 Топ-10</h3><div id="tm">…</div></div>
-    </section>
-
-    <section id="s-profile" class="hd">
-      <div class="card"><h3>⭐ Профиль</h3><div id="pb">…</div></div>
-      <div class="card"><h3>🏆 Достижения</h3><div id="ach">…</div></div>
-    </section>
-
-    <section id="s-mod" class="hd">
-      <div class="card"><h3>🛡️ Модерация</h3>
-        <input id="mt" placeholder="ID нарушителя">
-        <input id="mr" placeholder="Причина">
-        <input id="mm" placeholder="Минуты (10)">
-        <div style="display:flex;gap:6px">
-          <button class="btn dng s" style="flex:1" onclick="doW()">⚠️ Варн</button>
-          <button class="btn dng s" style="flex:1" onclick="doM()">🔇 Мут</button>
-          <button class="btn sec s" style="flex:1" onclick="doU()">🔊 Размут</button>
-        </div>
+      <div class="card">
+        <h3>📅 История смен</h3>
+        <table class="table">
+          <thead><tr><th>Дата</th><th>Ник</th><th>Роль</th><th>Длит.</th><th>Статус</th></tr></thead>
+          <tbody id="shist"></tbody>
+        </table>
       </div>
     </section>
 
-    <section id="s-event" class="hd">
-      <div class="card"><h3>🎊 Ивент / Сменить имя бота</h3>
-        <select id="eg"></select>
-        <input id="en" placeholder="Название ивента">
-        <input id="ew" placeholder="Когда">
-        <textarea id="ed" rows="2" placeholder="Описание…"></textarea>
-        <input id="enk" placeholder="Новое имя бота (до 32)" maxlength="32">
+    <!-- ИВЕНТЫ -->
+    <section id="t-event" class="hd">
+      <div class="card">
+        <h3>🎊 Ивент / Смена имени бота</h3>
+        <label class="mini">Сервер</label><select id="eg"></select>
+        <div class="two">
+          <div><label class="mini">Название</label><input id="en" placeholder="Новогодний рейс"></div>
+          <div><label class="mini">Когда</label><input id="ew" placeholder="31.12 в 20:00"></div>
+        </div>
+        <label class="mini">Описание</label><textarea id="ed" rows="2" placeholder="Описание мероприятия…"></textarea>
+        <label class="mini">Новое имя бота (до 32 символов)</label>
+        <input id="enk" maxlength="32" placeholder="🎅 TrP Дед Мороз">
         <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button class="btn gold s" style="flex:1" onclick="changeNick()">🎮 Сменить имя</button>
-          <button class="btn s" style="flex:1" onclick="evStart()">🎊 Запустить</button>
-          <button class="btn dng s" style="flex:1" onclick="evEnd()">⛔ Завершить</button>
+          <button class="btn gold sm" onclick="changeNick()">🎮 Сменить имя</button>
+          <button class="btn grn sm" onclick="evStart()">🎊 Запустить</button>
+          <button class="btn red sm" onclick="evEnd()">⛔ Завершить</button>
         </div>
-        <div class="sm" id="pinfo" style="margin-top:8px"></div>
+        <div id="pinfo" class="mini" style="margin-top:8px"></div>
       </div>
       <div class="card"><h3>📌 Активный ивент</h3><div id="evb">—</div></div>
     </section>
 
-    <section id="s-owner" class="hd">
-      <div class="card"><h3>⚙️ Бот</h3>
-        <input id="stti" placeholder="Статус: Играет в…">
-        <button class="btn s wide" onclick="setSt()">🎮 Изменить статус</button>
-      </div>
-      <div class="card"><h3>💵 Награда / 💸 Штраф</h3>
-        <input id="mot" placeholder="ID сотрудника"><input id="moa" placeholder="Сумма ₽">
-        <div style="display:flex;gap:6px">
-          <button class="btn s" style="flex:1" onclick="doMny('award')">💵 Награда</button>
-          <button class="btn dng s" style="flex:1" onclick="doMny('fine')">💸 Штраф</button>
+    <!-- ЭКОНОМИКА -->
+    <section id="t-shop" class="hd">
+      <div class="card"><h3>💰 Баланс</h3><div id="ebal">…</div></div>
+      <div class="card"><h3>🛒 Магазин</h3><div id="sg"></div></div>
+      <div class="card"><h3>🏆 Топ-10 по балансу</h3><div id="tm">…</div></div>
+    </section>
+
+    <!-- МОДЕРАЦИЯ -->
+    <section id="t-mod" class="hd">
+      <div class="card">
+        <h3>🛡️ Модерация</h3>
+        <label class="mini">ID нарушителя</label><input id="mt" placeholder="123456789012345678">
+        <div class="two">
+          <div><label class="mini">Причина</label><input id="mr" placeholder="Нарушение"></div>
+          <div><label class="mini">Минуты</label><input id="mm" placeholder="10"></div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn red sm" onclick="doW()">⚠️ Варн</button>
+          <button class="btn red sm" onclick="doM()">🔇 Мут</button>
+          <button class="btn sec sm" onclick="doU()">🔊 Размут</button>
         </div>
       </div>
-      <div class="card"><h3>📣 Анонс</h3>
-        <textarea id="ant" rows="2" placeholder="Текст…"></textarea>
-        <button class="btn s wide" onclick="doAn()">📣 Отправить в новости</button>
+      <div class="card"><h3>📋 Мои варны</h3><div id="mw">—</div></div>
+    </section>
+
+    <!-- ПРОФИЛЬ -->
+    <section id="t-profile" class="hd">
+      <div class="card"><h3>⭐ Профиль</h3><div id="pb">…</div></div>
+      <div class="card"><h3>🏆 Достижения</h3><div id="ach">…</div></div>
+    </section>
+
+    <!-- ВЛАДЕЛЕЦ -->
+    <section id="t-owner" class="hd">
+      <div class="card">
+        <h3>⚙️ Статус бота</h3>
+        <input id="stti" placeholder="Играет в…">
+        <button class="btn sm wide" onclick="setSt()">🎮 Обновить статус</button>
       </div>
-      <div class="card"><h3>🔒 Закрыть сайт на время</h3>
-        <input id="cmin" placeholder="Минуты (30)"><input id="crsn" placeholder="Причина">
+      <div class="card">
+        <h3>💵 Награда / Штраф</h3>
+        <div class="two">
+          <div><label class="mini">ID сотрудника</label><input id="mot" placeholder="ID"></div>
+          <div><label class="mini">Сумма ₽</label><input id="moa" placeholder="100"></div>
+        </div>
         <div style="display:flex;gap:6px">
-          <button class="btn dng s" style="flex:1" onclick="closeS()">🔒 Закрыть</button>
-          <button class="btn s" style="flex:1" onclick="openS()">🔓 Открыть</button>
+          <button class="btn grn sm" onclick="doMny('award')">💵 Наградить</button>
+          <button class="btn red sm" onclick="doMny('fine')">💸 Штраф</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>📣 Анонс</h3>
+        <textarea id="ant" rows="2" placeholder="Текст анонса…"></textarea>
+        <button class="btn sm wide" onclick="doAn()">📣 Отправить в новости</button>
+      </div>
+      <div class="card">
+        <h3>🔒 Закрыть панель на время</h3>
+        <div class="two">
+          <div><label class="mini">Минуты</label><input id="cmin" placeholder="30"></div>
+          <div><label class="mini">Причина</label><input id="crsn" placeholder="Техработы"></div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn red sm" onclick="closeS()">🔒 Закрыть</button>
+          <button class="btn grn sm" onclick="openS()">🔓 Открыть</button>
         </div>
       </div>
     </section>
 
-    <section id="s-music" class="hd">
+    <!-- МУЗЫКА -->
+    <section id="t-music" class="hd">
       <div class="card"><h3>🎵 Новогоднее радио</h3><div id="radios"></div></div>
-      <div class="card"><h3>🌐 Переводчик</h3>
+      <div class="card">
+        <h3>🌐 Переводчик</h3>
         <textarea id="stx" rows="2" placeholder="Текст…"></textarea>
         <div style="display:flex;gap:6px;margin-bottom:6px">
           <select id="sl" style="flex:1"><option value="ru">RU</option><option value="en">EN</option></select>
           <select id="dl" style="flex:1"><option value="en">EN</option><option value="ru">RU</option></select>
-          <button class="btn s" onclick="doTr()">Перевести</button>
+          <button class="btn sm" onclick="doTr()">Перевести</button>
         </div>
         <textarea id="dtx" rows="2" readonly placeholder="Перевод…"></textarea>
       </div>
     </section>
-  </div>
-
-  <nav class="tabs" id="tabs">
-    <button data-t="shifts" class="on"><i>🎄</i>Смены</button>
-    <button data-t="shop"><i>🎁</i>Магазин</button>
-    <button data-t="profile"><i>⭐</i>Профиль</button>
-    <button data-t="mod"><i>🛡️</i>Модер.</button>
-    <button data-t="event"><i>🎊</i>Ивент</button>
-    <button data-t="owner"><i>🎅</i>Владелец</button>
-    <button data-t="music"><i>🎵</i>Музыка</button>
-  </nav>
+  </main>
 </div>
 
 <div class="overlay" id="ov"><div class="ov">
-  <h3 style="margin-bottom:8px;color:var(--gold)">🔒 Приложение закрыто</h3>
-  <p id="ovInfo" class="sm">—</p>
-  <p class="sm" style="margin-top:6px">Осталось: <b id="ovLeft">—</b></p>
-  <button class="btn gold wide hd" id="ovOpen" onclick="openS()">🔓 Открыть сейчас</button>
+  <h3 style="color:var(--red);margin-bottom:8px">🔒 Панель закрыта</h3>
+  <p id="ovInfo" style="font-size:13px;color:var(--muted)">—</p>
+  <p style="font-size:12px;margin-top:6px">Осталось: <b id="ovLeft">—</b></p>
+  <button class="btn grn wide hd" id="ovOpen" onclick="openS()">🔓 Открыть сейчас</button>
 </div></div>
-
-<div class="ts" id="ts"></div>
+<div class="toast" id="toast"></div>
 
 <script>
-const BOT = "MTU3MTgxMzYyMjIwMjc2OTQ1OA.GBuKg5.8EMTUWlAewgiXnxxPU2JOjlNN19WshJToCbfv0";
-const OWNER = "1232724977598468117";
-const FB = "https://trp-news-c6189-default-rtdb.firebaseio.com/";
-const DAPI = "https://discord.com/api/v10";
-const HB = {"Authorization":"Bot "+BOT,"Content-Type":"application/json"};
+// ======== НАСТРОЙКИ ========
+const API_BASE = "https://trp-proxy.ТВОЙ-НИК.workers.dev"; // <-- адрес Cloudflare Worker
+const AUTH_KEY = "4488";
+const OWNER    = "1232724977598468117";
+const FB       = "https://trp-news-c6189-default-rtdb.firebaseio.com/";
+// ============================
 
-// гирлянда
-const gEl = document.getElementById("garland");
-for(let i=0;i<22;i++) gEl.appendChild(document.createElement("span"));
-
-// снег
-const cvs = document.getElementById("snow"), ctx = cvs.getContext("2d");
-let flakes = [];
-function resize(){ cvs.width = innerWidth; cvs.height = innerHeight; }
-addEventListener("resize", resize); resize();
-for(let i=0;i<90;i++) flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.2+0.6,s:Math.random()*0.8+0.3,o:Math.random()*0.6+0.2,d:Math.random()*2*Math.PI});
-function snowDraw(){
-  ctx.clearRect(0,0,cvs.width,cvs.height);
-  for(const f of flakes){
-    ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
-    ctx.fillStyle=`rgba(255,255,255,${f.o})`; ctx.fill();
-    f.y += f.s; f.x += Math.sin(f.d)*0.35; f.d += 0.02;
-    if(f.y>cvs.height){ f.y=-5; f.x=Math.random()*cvs.width; }
-  }
-  requestAnimationFrame(snowDraw);
-}
-snowDraw();
-
-let ME=null, UID="", GID="", DATA=null, STATE=null;
 const $=id=>document.getElementById(id);
 const E=s=>String(s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const FD=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor((s%3600)/60);return h?`${h}ч ${m}м`:m?`${m}м`:`${s%60}с`;};
 const FM=s=>new Date(s*1000).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
-const T=m=>{const t=$("ts");t.textContent=m;t.classList.add("sh");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("sh"),2600);};
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2500);}
 
-// ===== ВХОД =====
+for(let i=0;i<22;i++) $("garland").appendChild(document.createElement("span"));
+const cvs=$("snow"),ctx=cvs.getContext("2d");
+let flakes=[];
+function resize(){cvs.width=innerWidth;cvs.height=innerHeight;}
+addEventListener("resize",resize);resize();
+for(let i=0;i<70;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.6,s:Math.random()*.8+.3,o:Math.random()*.5+.2,d:Math.random()*6});
+function snow(){
+  ctx.clearRect(0,0,cvs.width,cvs.height);
+  for(const f of flakes){
+    ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fillStyle=`rgba(148,163,184,${f.o})`;ctx.fill();
+    f.y+=f.s;f.x+=Math.sin(f.d)*.3;f.d+=.02;
+    if(f.y>cvs.height){f.y=-4;f.x=Math.random()*cvs.width;}
+  }
+  requestAnimationFrame(snow);
+}
+snow();
+
+let UID="",GID="",DATA=null,STATE=null;
+
 function doLogin(){
   const l=$("lg").value.trim(), p=$("pw").value.trim();
   if(l==="157" && p==="4488"){
     localStorage.setItem("trp_auth","1");
-    $("gate").classList.add("hd"); $("app").classList.remove("hd"); initApp();
-  } else { T("❌ Неверный логин или пароль"); }
+    $("gate").classList.add("hd"); $("app").classList.remove("hd");
+    initApp();
+  } else toast("❌ Неверный логин или пароль");
 }
-function logout(){ localStorage.removeItem("trp_auth"); location.reload(); }
-function checkAuth(){
-  if(localStorage.getItem("trp_auth")==="1"){
-    $("gate").classList.add("hd"); $("app").classList.remove("hd"); initApp();
-  } else { $("gate").classList.remove("hd"); $("app").classList.add("hd"); }
-}
+function logout(){localStorage.removeItem("trp_auth");location.reload();}
 
-// ===== API =====
-async function db(path,opt){ const r=await fetch(DAPI+path,Object.assign({headers:HB},opt||{})); return await r.json(); }
+async function db(path,opt){
+  const r=await fetch(API_BASE+path,Object.assign({
+    headers:{"Content-Type":"application/json","X-Auth":AUTH_KEY}
+  },opt||{}));
+  return await r.json();
+}
 async function fb(p,m="get",d){
   const u=FB+p+".json";
-  const r=await fetch(u,m==="put"?{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}:
-                       m==="patch"?{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}:{});
+  const r=await fetch(u,
+    m==="put"?{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}:
+    m==="patch"?{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}:{});
   return await r.json();
 }
 
 async function initApp(){
-  UID = OWNER;
-  try { ME = await db("/users/"+OWNER); } catch(e){ ME = {id:OWNER, username:"Owner", global_name:"Владелец"}; }
-  const av = ME && ME.avatar ? `https://cdn.discordapp.com/avatars/${ME.id}/${ME.avatar}.png` : "https://cdn.discordapp.com/embed/avatars/0.png";
-  $("ub").innerHTML=`<div class="ub"><img src="${av}"><div><b>${E((ME&&(ME.global_name||ME.username))||"Владелец")}</b><div class="sm">🎅 Владелец</div></div><a class="btn sec s" href="#" onclick="logout()">Выйти</a></div>`;
-  $("sub").textContent="❄️ Новогодняя панель ❄️";
-  const gs = await db("/users/@me/guilds");
-  if(Array.isArray(gs) && gs.length){
-    GID = gs[0].id;
-    $("eg").innerHTML = gs.map(g=>`<option value="${g.id}">🎄 ${E(g.name)}</option>`).join("");
-    $("eg").value = GID;
-  } else { GID = ""; }
+  UID=OWNER;
+  $("userChip").innerHTML=`<img src="https://cdn.discordapp.com/embed/avatars/0.png"><div><b>Владелец TrP</b><div><span class="badge-role">👑 Владелец</span></div></div><button class="btn sec sm" onclick="logout()">Выйти</button>`;
+  $("todayStr").textContent=new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
+  const gs=await db("/users/@me/guilds");
+  if(Array.isArray(gs)&&gs.length){
+    GID=gs[0].id;
+    $("eg").innerHTML=gs.map(g=>`<option value="${g.id}">🎄 ${E(g.name)}</option>`).join("");
+    $("eg").value=GID;
+  }
   loadData(); loadEvent();
-  setInterval(()=>{ checkClosed(); },15000);
+  setInterval(checkClosed,15000);
+  checkClosed();
 }
 
-document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("on"));
+const titles={
+  dash:["📊 Обзор","Сводка по сообществу и активным сменам"],
+  shifts:["🚀 Смены","Управление сменами и история"],
+  event:["🎊 Ивенты","Мероприятия и смена имени бота"],
+  shop:["💰 Экономика","Баланс, магазин и рейтинг"],
+  mod:["🛡️ Модерация","Варны, мут и размут"],
+  profile:["⭐ Профиль","Уровень, XP и достижения"],
+  owner:["⚙️ Владелец","Управление ботом и панелью"],
+  music:["🎵 Музыка","Новогоднее радио и переводчик"]
+};
+document.querySelectorAll(".nav-btn").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("on"));
   b.classList.add("on");
-  document.querySelectorAll("[id^=s-]").forEach(x=>x.classList.add("hd"));
-  $("s-"+b.dataset.t).classList.remove("hd");
-  window.scrollTo(0,0);
-  if(b.dataset.t==="event") loadEvent();
+  const t=b.dataset.t;
+  document.querySelectorAll("[id^=t-]").forEach(x=>x.classList.add("hd"));
+  $("t-"+t).classList.remove("hd");
+  $("pageTitle").textContent=titles[t][0];
+  $("pageSub").textContent=titles[t][1];
+  if(t==="event") loadEvent();
 });
 
 async function checkClosed(){
   const st=await fb("site_state")||{};
-  const closed=st.closed && st.until>Date.now()/1000;
-  STATE={closed,until:st.until||0,reason:st.reason||"",is_owner:true};
-  if(closed){ $("ovInfo").textContent=(st.reason||"Техработы"); $("ov").classList.add("on"); }
-  else { $("ov").classList.remove("on"); }
+  const closed=st.closed&&st.until>Date.now()/1000;
+  STATE={closed,until:st.until||0,reason:st.reason||""};
+  if(closed){
+    $("ovInfo").textContent=st.reason||"Техработы";
+    $("ov").classList.add("on");
+  }else $("ov").classList.remove("on");
 }
 
 async function loadData(){
   const [staff,users,warns]=await Promise.all([fb("staff"),fb("users"),fb("warns/"+GID)]);
   DATA={staff:staff||{},users:users||{},warns:warns||{}};
   const s=DATA.staff[UID]||{};
-  const active=Object.entries(DATA.staff).filter(([k,v])=>v&&v.is_on_shift);
+  const active=Object.entries(DATA.staff).filter(([_,v])=>v&&v.is_on_shift);
   const am=DATA.staff[UID]&&DATA.staff[UID].is_on_shift?DATA.staff[UID]:null;
-  $("smine").innerHTML=am?`<div class="st"><span>🎄 ${E(am.shift_nick)}</span><span class="bd">${E(am.shift_role)}</span></div><div class="st"><span>Город</span><span>${E(am.shift_city)}</span></div>`:`<div class="sm">Не на смене</div>`;
-  $("sform").classList.toggle("hd",!!am);
-  $("sact").innerHTML=active.map(([k,v])=>`<div class="st"><span>&lt;@${k}&gt; ${E(v.shift_nick)}</span><span class="bd">${FD(Date.now()/1000-v.shift_started)}</span></div>`).join("")||`<div class="sm">Никого</div>`;
-  const h=await fb("shift_history/"+UID)||{};
-  $("shist").innerHTML=Object.entries(h).sort((a,b)=>b[0]-a[0]).slice(0,10).map(([k,v])=>`<div class="st"><span>${v.status==="active"?"🟢":"✅"} ${FM(v.started_at||k)}</span><span class="bd">${v.duration_min||0} мин</span></div>`).join("")||`<div class="sm">Нет смен</div>`;
-  $("ebal").innerHTML=`<div class="st"><span>Баланс</span><b style="color:var(--gold)">${(s.money||0).toLocaleString()} ₽</b></div><div class="st"><span>Смен</span><span class="bd">${s.shift_count||0}</span></div>`;
-  const shop={vip:{n:"💎 VIP",p:5000},legend:{n:"👑 Легенда",p:15000},rich:{n:"💰 Богач",p:2500},staff_fan:{n:"❤️ Любимец",p:1000}};
-  $("sg").innerHTML=Object.entries(shop).map(([k,v])=>`<div class="st"><span>${v.n} · ${v.p.toLocaleString()}₽</span><button class="btn gold s" onclick="buy('${k}')">Купить</button></div>`).join("");
-  const top=Object.entries(DATA.staff).filter(([_,v])=>v).sort((a,b)=>(b[1].money||0)-(a[1].money||0)).slice(0,10);
-  $("tm").innerHTML=top.map(([k,v],i)=>`<div class="st"><span>${i+1}. &lt;@${k}&gt;</span><span class="bd">${(v.money||0).toLocaleString()}₽</span></div>`).join("")||`<div class="sm">Пусто</div>`;
   const u=DATA.users[UID]||{};
-  $("pb").innerHTML=`<div class="st"><span>Уровень</span><b>⭐ ${u.level||1}</b></div><div class="xp"><i style="width:${Math.min(100,(u.xp||0)%100)}%"></i></div><div class="st"><span>XP</span><span>${u.xp||0}</span></div><div class="st"><span>Сообщений</span><span>${u.messages||0}</span></div><div class="st"><span>Репутация</span><b>👏 ${u.reputation||0}</b></div>`;
+  const myWarns=DATA.warns[UID]||{};
+  const hist=await fb("shift_history/"+UID)||{};
+  const histArr=Object.entries(hist).sort((a,b)=>b[0]-a[0]).slice(0,10);
+
+  $("dActive").textContent=active.length;
+  $("dMoney").textContent=(s.money||0).toLocaleString()+" ₽";
+  $("dLvl").textContent="ур. "+(u.level||1);
+  $("dWarns").textContent=Object.keys(myWarns).length;
+
+  $("dashHist").innerHTML=histArr.map(([k,v])=>`<div class="row"><span>${FM(v.started_at||k)}</span><span class="pill ${v.status==="active"?"ok":"warn"}">${v.status==="active"?"идёт":(v.duration_min||0)+" мин"}</span></div>`).join("")||"<div class='mini'>Нет записей</div>";
+
+  $("dashActive").innerHTML=active.map(([k,v])=>`<div class="row"><span>&lt;@${k}&gt; ${E(v.shift_nick)}</span><span class="pill ok">${FD(Date.now()/1000-v.shift_started)}</span></div>`).join("")||"<div class='mini'>Никого нет на смене</div>";
+
+  $("smine").innerHTML=am
+    ?`<div class="row"><span>🟢 Смена активна</span><span class="pill ok">${E(am.shift_role)}</span></div><div class="row"><span>Город</span><span>${E(am.shift_city)}</span></div>`
+    :"<div class='mini'>Смена не начата</div>";
+  $("sform").classList.toggle("hd",!!am);
+
+  $("shist").innerHTML=histArr.map(([k,v])=>`<tr>
+    <td>${FM(v.started_at||k)}</td>
+    <td>${E(v.nick||"—")}</td>
+    <td>${E(v.role||"—")}</td>
+    <td>${v.duration_min||0} мин</td>
+    <td><span class="pill ${v.status==="active"?"ok":"warn"}">${v.status==="active"?"Активна":"Завершена"}</span></td>
+  </tr>`).join("")||`<tr><td colspan="5" class="mini">Нет записей</td></tr>`;
+
+  $("ebal").innerHTML=`<div class="row"><span>Баланс</span><b>${(s.money||0).toLocaleString()} ₽</b></div><div class="row"><span>Смен</span><span class="pill">${s.shift_count||0}</span></div>`;
+  const shop={vip:{n:"💎 VIP",p:5000},legend:{n:"👑 Легенда",p:15000},rich:{n:"💰 Богач",p:2500},staff_fan:{n:"❤️ Любимец",p:1000}};
+  $("sg").innerHTML=Object.entries(shop).map(([k,v])=>`<div class="row"><span>${v.n} · ${v.p.toLocaleString()} ₽</span><button class="btn gold sm" onclick="buy('${k}')">Купить</button></div>`).join("");
+  const top=Object.entries(DATA.staff).filter(([_,v])=>v).sort((a,b)=>(b[1].money||0)-(a[1].money||0)).slice(0,10);
+  $("tm").innerHTML=top.map(([k,v],i)=>`<div class="row"><span>${i+1}. &lt;@${k}&gt;</span><span class="pill">${(v.money||0).toLocaleString()} ₽</span></div>`).join("")||"<div class='mini'>Пусто</div>";
+
+  $("pb").innerHTML=`<div class="row"><span>Уровень</span><b>⭐ ${u.level||1}</b></div>
+    <div class="xp"><i style="width:${Math.min(100,(u.xp||0)%100)}%"></i></div>
+    <div class="row"><span>XP</span><span>${u.xp||0}</span></div>
+    <div class="row"><span>Сообщений</span><span>${u.messages||0}</span></div>
+    <div class="row"><span>Репутация</span><b>👏 ${u.reputation||0}</b></div>`;
+
   const ac=await fb("achievements/"+UID)||{};
   const ACN={first_shift:"🚀 Первая смена",shift_master:"🏆 Мастер смен",rich:"💰 Богач",lvl_10:"⭐ Ур.10",lvl_25:"🌟 Ур.25",chatty:"💬 Болтун",reputation:"👏 Уважаемый"};
-  $("ach").innerHTML=Object.keys(ac).map(k=>`<div class="st"><span>${ACN[k]||k}</span><span class="bd">✔</span></div>`).join("")||`<div class="sm">Пока нет</div>`;
+  $("ach").innerHTML=Object.keys(ac).map(k=>`<div class="row"><span>${ACN[k]||k}</span><span class="pill ok">✔</span></div>`).join("")||"<div class='mini'>Пока нет</div>";
+
+  $("mw").innerHTML=Object.entries(myWarns).map(([id,w])=>`<div class="row"><span>${E(w.reason)}</span><span class="pill bad">${id.slice(-4)}</span></div>`).join("")||"<div class='mini'>Варнов нет</div>";
 }
 
 async function sStart(){
-  const n=$("sn").value.trim()||"Сотрудник", r=$("sr").value.trim()||"Водитель", c=$("sc").value.trim()||"Казань";
+  const n=$("sn").value.trim()||"Сотрудник",r=$("sr").value.trim()||"Водитель",c=$("sc").value.trim()||"Казань";
   const s=Math.floor(Date.now()/1000);
   await fb("staff/"+UID,"patch",{is_on_shift:true,shift_started:s,shift_nick:n,shift_role:r,shift_city:c});
   await fb("shift_history/"+UID+"/"+s,"put",{nick:n,role:r,city:c,started_at:s,status:"active"});
-  T("🎄 Смена начата"); loadData();
+  toast("🎄 Смена начата"); loadData();
 }
 async function sEnd(){
   const st=DATA.staff[UID]||{};
-  if(!st.is_on_shift) return T("Не на смене");
-  const s=st.shift_started||Math.floor(Date.now()/1000), en=Math.floor(Date.now()/1000), dr=Math.max(1,Math.floor((en-s)/60));
-  const mo=(st.money||0)+10, sc=(st.shift_count||0)+1;
+  if(!st.is_on_shift)return toast("Не на смене");
+  const s=st.shift_started||Math.floor(Date.now()/1000),en=Math.floor(Date.now()/1000),dr=Math.max(1,Math.floor((en-s)/60));
+  const mo=(st.money||0)+10,sc=(st.shift_count||0)+1;
   await fb("shift_history/"+UID+"/"+s,"patch",{ended_at:en,duration_min:dr,status:"completed"});
   await fb("staff/"+UID,"patch",{is_on_shift:false,shift_started:null,shift_nick:null,shift_role:null,shift_city:null,money:mo,shift_count:sc});
-  T("🎁 +10₽ · "+dr+" мин"); loadData();
+  toast("🎁 +10₽ · "+dr+" мин"); loadData();
 }
 async function buy(k){
   const shop={vip:{p:5000,r:"VIP"},legend:{p:15000,r:"Легенда"},rich:{p:2500,r:"Богач"},staff_fan:{p:1000,r:"Любимец стаффа"}};
-  const it=shop[k], st=DATA.staff[UID]||{};
-  if((st.money||0)<it.p) return T("Мало денег");
+  const it=shop[k],st=DATA.staff[UID]||{};
+  if((st.money||0)<it.p)return toast("Мало денег");
   const rr=await db(`/guilds/${GID}/roles`);
   let rid=(rr||[]).find(r=>r.name===it.r);
-  if(!rid) rid=await db(`/guilds/${GID}/roles`,{method:"POST",body:JSON.stringify({name:it.r,color:0xfbbf24})});
-  if(rid&&rid.id) await db(`/guilds/${GID}/members/${UID}/roles/${rid.id}`,{method:"PUT"});
+  if(!rid)rid=await db(`/guilds/${GID}/roles`,{method:"POST",body:JSON.stringify({name:it.r,color:0xd97706})});
+  if(rid&&rid.id)await db(`/guilds/${GID}/members/${UID}/roles/${rid.id}`,{method:"PUT"});
   await fb("staff/"+UID,"patch",{money:(st.money||0)-it.p});
-  T("🎁 Куплено · "+it.r); loadData();
+  toast("🎁 Куплено · "+it.r); loadData();
 }
-
 async function doW(){
-  const tg=$("mt").value.trim(), rs=$("mr").value.trim()||"—";
-  const w=DATA.warns[tg]||{}; w[Date.now()]={reason:rs,mod:UID,time:Math.floor(Date.now()/1000)};
-  await fb("warns/"+GID+"/"+tg,"put",w); T("⚠️ Варн выдан");
+  const tg=$("mt").value.trim(),rs=$("mr").value.trim()||"—";
+  const w=DATA.warns[tg]||{};w[Date.now()]={reason:rs,mod:UID,time:Math.floor(Date.now()/1000)};
+  await fb("warns/"+GID+"/"+tg,"put",w);toast("⚠️ Варн выдан");
 }
 async function doM(){
-  const tg=$("mt").value.trim(), mn=parseInt($("mm").value||"10");
+  const tg=$("mt").value.trim(),mn=parseInt($("mm").value||"10");
   const until=new Date(Date.now()+mn*60000).toISOString();
   const r=await db(`/guilds/${GID}/members/${tg}`,{method:"PATCH",body:JSON.stringify({communication_disabled_until:until})});
-  T(r.id?"🔇 Мут "+mn+" мин":"Ошибка: "+(r.message||"нет прав"));
+  toast(r.id?"🔇 Мут "+mn+" мин":"Ошибка: "+(r.message||"нет прав"));
 }
 async function doU(){
   const tg=$("mt").value.trim();
   const r=await db(`/guilds/${GID}/members/${tg}`,{method:"PATCH",body:JSON.stringify({communication_disabled_until:null})});
-  T(r.id?"🔊 Размут":"Ошибка");
+  toast(r.id?"🔊 Размут":"Ошибка");
 }
-
 async function changeNick(){
-  const nk=$("enk").value.trim(), g=$("eg").value;
-  if(!nk) return T("Введи имя");
+  const nk=$("enk").value.trim(),g=$("eg").value;
+  if(!nk)return toast("Введи имя");
   const r=await db(`/guilds/${g}/members/@me`,{method:"PATCH",body:JSON.stringify({nick:nk.slice(0,32)})});
-  T(r.nick?"✅ Имя → "+r.nick:"❌ "+ (r.message||"нет права CHANGE_NICKNAME"));
+  toast(r.nick?"✅ Имя → "+r.nick:"❌ "+(r.message||"нет права CHANGE_NICKNAME"));
 }
 async function evStart(){
-  const g=$("eg").value, nm=$("en").value.trim(), ds=$("ed").value.trim(), wh=$("ew").value.trim(), nk=$("enk").value.trim();
-  if(!nm&&!nk) return T("Укажи название или имя");
+  const g=$("eg").value,nm=$("en").value.trim(),ds=$("ed").value.trim(),wh=$("ew").value.trim(),nk=$("enk").value.trim();
+  if(!nm&&!nk)return toast("Укажи название или имя");
   const pn=(await db(`/guilds/${g}/members/@me`)).nick||"";
   const ev={name:nm||"Новогодний ивент",description:ds,when:wh,guild_id:g,started_at:Math.floor(Date.now()/1000),started_by:UID,bot_nick_before:pn,bot_nick_during:nk,active:true};
   await fb("events/active","put",ev);
-  if(nk){ const r=await db(`/guilds/${g}/members/@me`,{method:"PATCH",body:JSON.stringify({nick:nk.slice(0,32)})}); T(r.nick?"🎊 Ивент + имя":"🎊 Ивент (ник не изменён)"); }
+  if(nk){
+    const r=await db(`/guilds/${g}/members/@me`,{method:"PATCH",body:JSON.stringify({nick:nk.slice(0,32)})});
+    toast(r.nick?"🎊 Ивент + имя":"🎊 Ивент (ник не изменён)");
+  }
   loadEvent();
 }
 async function evEnd(){
   const ev=await fb("events/active")||{};
-  if(!ev.active) return T("Нет активного ивента");
-  if(ev.bot_nick_during) await db(`/guilds/${ev.guild_id}/members/@me`,{method:"PATCH",body:JSON.stringify({nick:ev.bot_nick_before||null})});
+  if(!ev.active)return toast("Нет активного ивента");
+  if(ev.bot_nick_during)await db(`/guilds/${ev.guild_id}/members/@me`,{method:"PATCH",body:JSON.stringify({nick:ev.bot_nick_before||null})});
   await fb("events/active","patch",{active:false,ended_at:Math.floor(Date.now()/1000)});
-  T("⛔ Ивент завершён"); loadEvent();
+  toast("⛔ Ивент завершён"); loadEvent();
 }
 async function loadEvent(){
   const ev=await fb("events/active")||{};
-  $("evb").innerHTML=ev.active?`<div class="st"><span>🎊 ${E(ev.name)}</span><b>${E(ev.bot_nick_during||"")}</b></div><div class="st"><span>Сервер</span><span>${E(ev.guild_id)}</span></div>`:`<div class="sm">Нет активного ивента</div>`;
+  $("evb").innerHTML=ev.active
+    ?`<div class="row"><span>🎊 ${E(ev.name)}</span><b>${E(ev.bot_nick_during||"")}</b></div><div class="row"><span>Сервер</span><span>${E(ev.guild_id)}</span></div>`
+    :"<div class='mini'>Нет активного ивента</div>";
 }
-
-async function setSt(){ await fb("settings","patch",{activity_text:$("stti").value.trim()}); T("🎮 Статус сохранён"); }
+async function setSt(){await fb("settings","patch",{activity_text:$("stti").value.trim()});toast("🎮 Статус сохранён");}
 async function doMny(t){
-  const tg=$("mot").value.trim(), am=parseInt($("moa").value||"0"); if(!am) return T("Укажи сумму");
-  const s=await fb("staff/"+tg)||{}; const nm=t==="award"?(s.money||0)+am:Math.max(0,(s.money||0)-am);
-  await fb("staff/"+tg,"patch",{money:nm}); T("Баланс: "+nm+"₽"); loadData();
+  const tg=$("mot").value.trim(),am=parseInt($("moa").value||"0");
+  if(!am)return toast("Укажи сумму");
+  const s=await fb("staff/"+tg)||{};
+  const nm=t==="award"?(s.money||0)+am:Math.max(0,(s.money||0)-am);
+  await fb("staff/"+tg,"patch",{money:nm});
+  toast("Баланс: "+nm+"₽");loadData();
 }
 async function doAn(){
-  const chs=await db(`/guilds/${GID}/channels`); const ch=(chs||[]).find(c=>c.name==="📰・новости");
-  if(!ch) return T("Канал не найден");
+  const chs=await db(`/guilds/${GID}/channels`);
+  const ch=(chs||[]).find(c=>c.name==="📰・новости");
+  if(!ch)return toast("Канал не найден");
   await db(`/channels/${ch.id}/messages`,{method:"POST",body:JSON.stringify({content:"🎄 @here "+$("ant").value.trim()})});
-  T("📣 Отправлено");
+  toast("📣 Отправлено");
 }
 async function closeS(){
-  const mn=parseInt($("cmin").value||"30"), rs=$("crsn").value.trim()||"Новогодние техработы";
+  const mn=parseInt($("cmin").value||"30"),rs=$("crsn").value.trim()||"Новогодние техработы";
   await fb("site_state","put",{closed:true,until:Math.floor(Date.now()/1000)+mn*60,reason:rs});
-  T("🔒 Закрыто на "+mn+" мин"); checkClosed();
+  toast("🔒 Закрыто на "+mn+" мин");checkClosed();
 }
-async function openS(){ await fb("site_state","put",{closed:false,until:0,reason:""}); T("🔓 Открыто"); checkClosed(); }
-
+async function openS(){
+  await fb("site_state","put",{closed:false,until:0,reason:""});
+  toast("🔓 Открыто");checkClosed();
+}
 const radios=[
   ["🎅 Christmas Lounge","https://ice1.somafm.com/christmas-128-mp3"],
   ["🎄 Xmas in Frisco","https://ice1.somafm.com/xmasinfrisco-128-mp3"],
   ["❄️ Groove Salad","https://ice1.somafm.com/groovesalad-128-mp3"],
   ["🌟 TrP Zeno","https://stream.zeno.fm/0r0xa792kwzuv"]
 ];
-$("radios").innerHTML=radios.map(([n,u])=>`<button class="btn sec s wide" onclick="new Audio('${u}').play()">▶ ${n}</button>`).join("");
+$("radios").innerHTML=radios.map(([n,u])=>`<button class="btn sec sm wide" style="margin-bottom:6px" onclick="new Audio('${u}').play()">▶ ${n}</button>`).join("");
 async function doTr(){
-  const q=$("stx").value.trim(); if(!q)return;
+  const q=$("stx").value.trim();if(!q)return;
   const r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${$("sl").value}|${$("dl").value}`).then(x=>x.json());
   $("dtx").value=r.responseData.translatedText||"";
 }
 
-checkAuth();
+if(localStorage.getItem("trp_auth")==="1"){
+  $("gate").classList.add("hd");$("app").classList.remove("hd");initApp();
+}
 </script>
 </body>
 </html>
