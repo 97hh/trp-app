@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#eef4fb">
-<title>🎄 TrP Manager</title>
+<title>🎄 TrP Manager — Сайт v2.0</title>
 <style>
 :root{
   --bg:#eef4fb; --card:#ffffff; --ink:#0f172a; --muted:#64748b;
@@ -15,13 +15,7 @@
   --border:#cbd5e1; --shadow:0 8px 24px rgba(15,23,42,.08);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{
-  background:
-    radial-gradient(900px 400px at 15% 0%, rgba(22,163,74,.12), transparent 60%),
-    radial-gradient(900px 400px at 85% 100%, rgba(29,78,216,.10), transparent 60%),
-    var(--bg);
-  color:var(--ink); min-height:100vh;
-}
+body{background:radial-gradient(900px 400px at 15% 0%,rgba(22,163,74,.12),transparent 60%),radial-gradient(900px 400px at 85% 100%,rgba(29,78,216,.10),transparent 60%),var(--bg);color:var(--ink);min-height:100vh}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:1}
 .garland{position:fixed;top:0;left:0;right:0;height:16px;z-index:300;display:flex;justify-content:space-around;pointer-events:none}
 .garland span{width:9px;height:9px;border-radius:50%;margin-top:3px;box-shadow:0 0 10px 3px currentColor;animation:blink 1.6s infinite alternate}
@@ -54,8 +48,8 @@ body{
 .topbar .title h2{font-size:18px;color:var(--ink)}
 .topbar .title p{font-size:12px;color:var(--muted)}
 .userchip{display:flex;align-items:center;gap:10px;background:#f8fafc;border:1px solid var(--border);border-radius:99px;padding:4px 12px 4px 6px;font-size:12px}
-.userchip img{width:28px;height:28px;border-radius:50%}
 .badge-role{background:var(--gold-soft);color:var(--gold);font-weight:700;padding:2px 7px;border-radius:6px;font-size:10px}
+.verchip{font-size:11px;color:var(--muted);background:#f8fafc;border:1px solid var(--border);border-radius:99px;padding:4px 10px;white-space:nowrap}
 .xmas-strip{background:linear-gradient(90deg,var(--pine),#15803d,var(--blue));color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:600;box-shadow:var(--shadow)}
 .xmas-strip small{font-weight:400;opacity:.9}
 
@@ -73,6 +67,7 @@ body{
 .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
 .card h3{font-size:14px;margin-bottom:12px;color:var(--ink);display:flex;align-items:center;gap:8px;border-bottom:1px solid #e2e8f0;padding-bottom:8px}
 .card h3 span.tag{margin-left:auto;font-size:10px;color:var(--muted);font-weight:500}
+.card.warn{border-color:var(--red);background:#fff5f5}
 
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #eef2f7;font-size:13px}
 .row:last-child{border:0}
@@ -95,6 +90,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);background:#fff
 label.mini{font-size:11px;color:var(--muted);display:block;margin-bottom:3px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(max-width:520px){.two{grid-template-columns:1fr}}
+.flexrow{display:flex;gap:6px;flex-wrap:wrap}
 
 .table{width:100%;border-collapse:collapse;font-size:12.5px}
 .table th{text-align:left;color:var(--muted);font-size:11px;font-weight:600;padding:6px 8px;border-bottom:1px solid var(--border)}
@@ -105,6 +101,8 @@ label.mini{font-size:11px;color:var(--muted);display:block;margin-bottom:3px}
 .login-card h1{font-size:22px;color:var(--pine);margin-bottom:4px}
 .login-card .sub{font-size:12px;color:var(--muted);margin-bottom:18px}
 .login-card .newyear{background:linear-gradient(90deg,var(--pine),var(--blue));color:#fff;border-radius:12px;padding:8px;font-size:12px;font-weight:600;margin-bottom:16px}
+.login-err{background:var(--red-soft);color:var(--red);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:600;margin-bottom:10px;display:none}
+.login-err.on{display:block}
 
 .hd{display:none!important}
 .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 16px;border-radius:10px;font-size:12.5px;font-weight:600;z-index:999;opacity:0;transition:.2s;pointer-events:none;max-width:92vw;text-align:center}
@@ -114,6 +112,7 @@ label.mini{font-size:11px;color:var(--muted);display:block;margin-bottom:3px}
 .overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);z-index:500;display:none;align-items:center;justify-content:center;padding:20px}
 .overlay.on{display:flex}
 .ov{background:#fff;border:1px solid var(--border);border-radius:18px;padding:24px;max-width:340px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.badge-v{display:inline-block;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:10px;padding:2px 8px;border-radius:6px;margin-left:6px}
 </style>
 </head>
 <body>
@@ -121,34 +120,37 @@ label.mini{font-size:11px;color:var(--muted);display:block;margin-bottom:3px}
 <canvas id="snow"></canvas>
 <div class="garland" id="garland"></div>
 
+<!-- ГЕЙТ -->
 <div id="gate">
   <div class="login-card">
     <div class="newyear">🎄 С Новым годом! Панель TrP Manager</div>
     <h1>🎄 TrP Manager</h1>
-    <div class="sub">Управление сообществом и ботом</div>
+    <div class="sub">Владелец: 157 / 4488 · Сотрудник: свой Discord ID</div>
+    <div id="loginErr" class="login-err"></div>
     <label class="mini">Логин</label>
-    <input id="lg" placeholder="Логин" value="157">
-    <label class="mini">Пароль</label>
-    <input id="pw" type="password" placeholder="Пароль">
+    <input id="lg" placeholder="157 или Discord ID">
+    <label class="mini">Пароль (только для владельца)</label>
+    <input id="pw" type="password" placeholder="4488">
     <button class="btn wide grn" onclick="doLogin()">Войти в панель</button>
-    <div style="font-size:11px;color:var(--muted);margin-top:12px">Доступ только для владельца</div>
+    <div style="font-size:11px;color:var(--muted);margin-top:12px">📱 APK-приложение пока в разработке и недоступно</div>
   </div>
 </div>
 
+<!-- ПРИЛОЖЕНИЕ -->
 <div id="app" class="shell hd">
   <aside class="sidebar">
     <div class="brand">
       <h1>🎄 TrP Manager</h1>
-      <p>❄️ Новогодняя панель</p>
+      <p>🤖 Бот v4.9.5 · 🌐 Сайт v2.0</p>
     </div>
     <button class="nav-btn on" data-t="dash"><i>📊</i>Обзор</button>
     <button class="nav-btn" data-t="shifts"><i>🚀</i>Смены</button>
-    <button class="nav-btn" data-t="event"><i>🎊</i>Ивенты</button>
-    <button class="nav-btn" data-t="shop"><i>💰</i>Экономика</button>
+    <button class="nav-btn" data-t="event"><i>🎊</i>События</button>
+    <button class="nav-btn" data-t="journal"><i>📅</i>Журнал</button>
+    <button class="nav-btn" data-t="eco"><i>💰</i>Экономика</button>
     <button class="nav-btn" data-t="mod"><i>🛡️</i>Модерация</button>
-    <button class="nav-btn" data-t="profile"><i>⭐</i>Профиль</button>
-    <button class="nav-btn" data-t="owner"><i>⚙️</i>Владелец</button>
-    <button class="nav-btn" data-t="music"><i>🎵</i>Музыка</button>
+    <button class="nav-btn" data-t="reports"><i>📋</i>Отчёты</button>
+    <button class="nav-btn" data-t="site" id="navSite"><i>🌐</i>Сайт</button>
   </aside>
 
   <main class="main">
@@ -157,7 +159,11 @@ label.mini{font-size:11px;color:var(--muted);display:block;margin-bottom:3px}
         <h2 id="pageTitle">📊 Обзор</h2>
         <p id="pageSub">Сводка по сообществу и активным сменам</p>
       </div>
-      <div class="userchip" id="userChip"></div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <div class="verchip">🤖 Бот v<span id="botVer">4.9.5</span> · 🌐 Сайт v<span id="siteVer">2.0</span></div>
+        <button class="btn sec sm" onclick="refreshAll()">🔄 Обновить</button>
+        <div class="userchip" id="userChip"></div>
+      </div>
     </div>
 
     <div class="xmas-strip">
@@ -167,6 +173,7 @@ label.mini{font-size:11px;color:var(--muted);display:block;margin-bottom:3px}
 
     <!-- ОБЗОР -->
     <section id="t-dash">
+      <div id="warnBox"></div>
       <div class="grid">
         <div class="stat green"><div class="lbl">На смене</div><div class="val" id="dActive">0</div></div>
         <div class="stat blue"><div class="lbl">Мой баланс</div><div class="val" id="dMoney">0 ₽</div></div>
@@ -199,7 +206,7 @@ label.mini{font-size:11px;color:var(--muted);display:block;margin-bottom:3px}
         <button class="btn red wide" onclick="sEnd()" style="margin-top:8px">✅ Закончить смену</button>
       </div>
       <div class="card">
-        <h3>📅 История смен</h3>
+        <h3>📅 Моя история смен</h3>
         <table class="table">
           <thead><tr><th>Дата</th><th>Ник</th><th>Роль</th><th>Длит.</th><th>Статус</th></tr></thead>
           <tbody id="shist"></tbody>
@@ -207,30 +214,48 @@ label.mini{font-size:11px;color:var(--muted);display:block;margin-bottom:3px}
       </div>
     </section>
 
-    <!-- ИВЕНТЫ -->
+    <!-- СОБЫТИЯ -->
     <section id="t-event" class="hd">
       <div class="card">
-        <h3>🎊 Ивент / Смена имени бота</h3>
-        <label class="mini">Сервер</label><select id="eg"></select>
+        <h3>🎊 События сервера / Смена ника бота <span class="tag">через бота</span></h3>
+        <button class="btn sec sm" style="margin-bottom:8px" onclick="loadServers();loadEvents();loadReports()">🔄 Обновить</button>
+        <label class="mini">Сервер бота</label>
+        <select id="eg"></select>
         <div class="two">
           <div><label class="mini">Название</label><input id="en" placeholder="Новогодний рейс"></div>
           <div><label class="mini">Когда</label><input id="ew" placeholder="31.12 в 20:00"></div>
         </div>
-        <label class="mini">Описание</label><textarea id="ed" rows="2" placeholder="Описание мероприятия…"></textarea>
-        <label class="mini">Новое имя бота (до 32 символов)</label>
+        <label class="mini">Описание</label>
+        <textarea id="ed" rows="2" placeholder="Описание мероприятия…"></textarea>
+        <label class="mini">Новое имя бота (до 32 символов, необязательно)</label>
         <input id="enk" maxlength="32" placeholder="🎅 TrP Дед Мороз">
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button class="btn gold sm" onclick="changeNick()">🎮 Сменить имя</button>
-          <button class="btn grn sm" onclick="evStart()">🎊 Запустить</button>
-          <button class="btn red sm" onclick="evEnd()">⛔ Завершить</button>
+        <div class="flexrow">
+          <button class="btn gold sm" onclick="createEvent()">🎊 Запустить событие</button>
+          <button class="btn red sm" onclick="endEvent()">⛔ Завершить активное</button>
         </div>
         <div id="pinfo" class="mini" style="margin-top:8px"></div>
       </div>
-      <div class="card"><h3>📌 Активный ивент</h3><div id="evb">—</div></div>
+      <div class="card">
+        <h3>📌 Активное событие</h3>
+        <div id="evb">—</div>
+      </div>
+    </section>
+
+    <!-- ЖУРНАЛ -->
+    <section id="t-journal" class="hd">
+      <div class="card">
+        <h3>📅 Журнал — активные смены <span class="tag">сейчас</span></h3>
+        <button class="btn sec sm" style="margin-bottom:8px" onclick="loadJournal()">🔄 Обновить</button>
+        <div id="jAct">…</div>
+      </div>
+      <div class="card">
+        <h3>📋 История смен <span class="tag">последние 30</span></h3>
+        <div id="jHist">…</div>
+      </div>
     </section>
 
     <!-- ЭКОНОМИКА -->
-    <section id="t-shop" class="hd">
+    <section id="t-eco" class="hd">
       <div class="card"><h3>💰 Баланс</h3><div id="ebal">…</div></div>
       <div class="card"><h3>🛒 Магазин</h3><div id="sg"></div></div>
       <div class="card"><h3>🏆 Топ-10 по балансу</h3><div id="tm">…</div></div>
@@ -245,7 +270,7 @@ label.mini{font-size:11px;color:var(--muted);display:block;margin-bottom:3px}
           <div><label class="mini">Причина</label><input id="mr" placeholder="Нарушение"></div>
           <div><label class="mini">Минуты</label><input id="mm" placeholder="10"></div>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <div class="flexrow">
           <button class="btn red sm" onclick="doW()">⚠️ Варн</button>
           <button class="btn red sm" onclick="doM()">🔇 Мут</button>
           <button class="btn sec sm" onclick="doU()">🔊 Размут</button>
@@ -254,342 +279,561 @@ label.mini{font-size:11px;color:var(--muted);display:block;margin-bottom:3px}
       <div class="card"><h3>📋 Мои варны</h3><div id="mw">—</div></div>
     </section>
 
-    <!-- ПРОФИЛЬ -->
-    <section id="t-profile" class="hd">
-      <div class="card"><h3>⭐ Профиль</h3><div id="pb">…</div></div>
-      <div class="card"><h3>🏆 Достижения</h3><div id="ach">…</div></div>
-    </section>
-
-    <!-- ВЛАДЕЛЕЦ -->
-    <section id="t-owner" class="hd">
+    <!-- ОТЧЁТЫ -->
+    <section id="t-reports" class="hd">
       <div class="card">
-        <h3>⚙️ Статус бота</h3>
-        <input id="stti" placeholder="Играет в…">
-        <button class="btn sm wide" onclick="setSt()">🎮 Обновить статус</button>
-      </div>
-      <div class="card">
-        <h3>💵 Награда / Штраф</h3>
-        <div class="two">
-          <div><label class="mini">ID сотрудника</label><input id="mot" placeholder="ID"></div>
-          <div><label class="mini">Сумма ₽</label><input id="moa" placeholder="100"></div>
-        </div>
-        <div style="display:flex;gap:6px">
-          <button class="btn grn sm" onclick="doMny('award')">💵 Наградить</button>
-          <button class="btn red sm" onclick="doMny('fine')">💸 Штраф</button>
-        </div>
-      </div>
-      <div class="card">
-        <h3>📣 Анонс</h3>
-        <textarea id="ant" rows="2" placeholder="Текст анонса…"></textarea>
-        <button class="btn sm wide" onclick="doAn()">📣 Отправить в новости</button>
-      </div>
-      <div class="card">
-        <h3>🔒 Закрыть панель на время</h3>
-        <div class="two">
-          <div><label class="mini">Минуты</label><input id="cmin" placeholder="30"></div>
-          <div><label class="mini">Причина</label><input id="crsn" placeholder="Техработы"></div>
-        </div>
-        <div style="display:flex;gap:6px">
-          <button class="btn red sm" onclick="closeS()">🔒 Закрыть</button>
-          <button class="btn grn sm" onclick="openS()">🔓 Открыть</button>
-        </div>
+        <h3>📋 Отчёты по событиям <span class="tag">история</span></h3>
+        <button class="btn sec sm" style="margin-bottom:8px" onclick="loadReports()">🔄 Обновить</button>
+        <div id="repBox">…</div>
       </div>
     </section>
 
-    <!-- МУЗЫКА -->
-    <section id="t-music" class="hd">
-      <div class="card"><h3>🎵 Новогоднее радио</h3><div id="radios"></div></div>
-      <div class="card">
-        <h3>🌐 Переводчик</h3>
-        <textarea id="stx" rows="2" placeholder="Текст…"></textarea>
-        <div style="display:flex;gap:6px;margin-bottom:6px">
-          <select id="sl" style="flex:1"><option value="ru">RU</option><option value="en">EN</option></select>
-          <select id="dl" style="flex:1"><option value="en">EN</option><option value="ru">RU</option></select>
-          <button class="btn sm" onclick="doTr()">Перевести</button>
+    <!-- САЙТ -->
+    <section id="t-site" class="hd">
+      <div class="card" id="siteOwnerOnly">
+        <h3>🌐 Управление сайтом <span class="tag">владелец</span></h3>
+        <div id="stBox">…</div>
+        <div class="two" style="margin-top:10px">
+          <div><label class="mini">Минуты</label><input id="sMin" placeholder="30"></div>
+          <div><label class="mini">Причина</label><input id="sReason" placeholder="Техработы"></div>
         </div>
-        <textarea id="dtx" rows="2" readonly placeholder="Перевод…"></textarea>
+        <div class="flexrow" style="margin-top:6px">
+          <button class="btn red sm" onclick="closeSite()">🔒 Закрыть сайт</button>
+          <button class="btn grn sm" onclick="openSite()">🔓 Открыть сайт</button>
+        </div>
+      </div>
+
+      <div class="card" id="siteOwnerOnly2">
+        <h3>👥 Доступ к сайту</h3>
+        <div class="two">
+          <input id="aUid" placeholder="Discord ID нового сотрудника">
+          <button class="btn grn sm" onclick="addAccess()">➕ Добавить (выдать роль Стафф)</button>
+        </div>
+        <div class="mini" style="margin-top:6px">Бот выдаст роль «Стафф», напишет в ЛС и пришлёт ссылку. Если у сотрудника уже есть доступ, но нет роли — он появится в предупреждении.</div>
+        <div id="accBox" style="margin-top:10px">…</div>
+      </div>
+
+      <div class="card" id="siteOwnerOnly3">
+        <h3>⚠️ Сотрудники без роли Стафф</h3>
+        <div id="auditBox">…</div>
+      </div>
+
+      <div class="card">
+        <h3>🖥️ Серверы бота</h3>
+        <div id="srvBox">…</div>
       </div>
     </section>
   </main>
 </div>
 
+<!-- ОВЕРЛЕЙ ЗАКРЫТОГО САЙТА -->
 <div class="overlay" id="ov"><div class="ov">
-  <h3 style="color:var(--red);margin-bottom:8px">🔒 Панель закрыта</h3>
+  <h3 style="color:var(--red);margin-bottom:8px">🔒 Сайт закрыт</h3>
   <p id="ovInfo" style="font-size:13px;color:var(--muted)">—</p>
   <p style="font-size:12px;margin-top:6px">Осталось: <b id="ovLeft">—</b></p>
-  <button class="btn grn wide hd" id="ovOpen" onclick="openS()">🔓 Открыть сейчас</button>
+  <button class="btn grn wide hd" id="ovOpen" onclick="openSite()">🔓 Открыть сейчас</button>
 </div></div>
 <div class="toast" id="toast"></div>
 
 <script>
-// ======== НАСТРОЙКИ ========
-const API_BASE = "https://trp-proxy.ТВОЙ-НИК.workers.dev"; // <-- адрес Cloudflare Worker
-const AUTH_KEY = "4488";
-const OWNER    = "1232724977598468117";
-const FB       = "https://trp-news-c6189-default-rtdb.firebaseio.com/";
-// ============================
+// ================== КОНСТАНТЫ ==================
+const FB = "https://trp-news-c6189-default-rtdb.firebaseio.com/";
+const OWNER_ID = "1232724977598468117";
+const BOT_VERSION = "4.9.5";
+const SITE_VERSION = "2.0";
 
-const $=id=>document.getElementById(id);
-const E=s=>String(s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const FD=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor((s%3600)/60);return h?`${h}ч ${m}м`:m?`${m}м`:`${s%60}с`;};
-const FM=s=>new Date(s*1000).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
-function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2500);}
+let UID = "", IS_OWNER = false, DATA = null, GID = "";
 
+// ================== УТИЛИТЫ ==================
+const $ = id => document.getElementById(id);
+const E = s => String(s||"").replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const FD = s => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s/3600), m = Math.floor((s%3600)/60); return h ? `${h}ч ${m}м` : m ? `${m}м` : `${s%60}с`; };
+const FM = s => new Date(s*1000).toLocaleString("ru-RU", {day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("on"), 2800); }
+
+// Снег + гирлянда
 for(let i=0;i<22;i++) $("garland").appendChild(document.createElement("span"));
-const cvs=$("snow"),ctx=cvs.getContext("2d");
-let flakes=[];
-function resize(){cvs.width=innerWidth;cvs.height=innerHeight;}
-addEventListener("resize",resize);resize();
-for(let i=0;i<70;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.6,s:Math.random()*.8+.3,o:Math.random()*.5+.2,d:Math.random()*6});
+const cvs = $("snow"), ctx = cvs.getContext("2d");
+let flakes = [];
+function resize(){ cvs.width = innerWidth; cvs.height = innerHeight; }
+addEventListener("resize", resize); resize();
+for(let i=0;i<70;i++) flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.6,s:Math.random()*.8+.3,o:Math.random()*.5+.2,d:Math.random()*6});
 function snow(){
   ctx.clearRect(0,0,cvs.width,cvs.height);
   for(const f of flakes){
-    ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fillStyle=`rgba(148,163,184,${f.o})`;ctx.fill();
-    f.y+=f.s;f.x+=Math.sin(f.d)*.3;f.d+=.02;
-    if(f.y>cvs.height){f.y=-4;f.x=Math.random()*cvs.width;}
+    ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,7); ctx.fillStyle = `rgba(148,163,184,${f.o})`; ctx.fill();
+    f.y += f.s; f.x += Math.sin(f.d)*.3; f.d += .02;
+    if(f.y > cvs.height){ f.y = -4; f.x = Math.random()*cvs.width; }
   }
   requestAnimationFrame(snow);
 }
 snow();
 
-let UID="",GID="",DATA=null,STATE=null;
-
-function doLogin(){
-  const l=$("lg").value.trim(), p=$("pw").value.trim();
-  if(l==="157" && p==="4488"){
-    localStorage.setItem("trp_auth","1");
-    $("gate").classList.add("hd"); $("app").classList.remove("hd");
-    initApp();
-  } else toast("❌ Неверный логин или пароль");
-}
-function logout(){localStorage.removeItem("trp_auth");location.reload();}
-
-async function db(path,opt){
-  const r=await fetch(API_BASE+path,Object.assign({
-    headers:{"Content-Type":"application/json","X-Auth":AUTH_KEY}
-  },opt||{}));
-  return await r.json();
-}
-async function fb(p,m="get",d){
-  const u=FB+p+".json";
-  const r=await fetch(u,
-    m==="put"?{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}:
-    m==="patch"?{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}:{});
-  return await r.json();
+// ================== FIREBASE (прямые чтения/записи) ==================
+async function fb(p, m="get", d){
+  const u = FB + p + ".json";
+  const r = await fetch(u,
+    m==="put" ? {method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(d)} :
+    m==="patch" ? {method:"PATCH", headers:{"Content-Type":"application/json"}, body:JSON.stringify(d)} :
+    m==="del" ? {method:"DELETE"} : {});
+  return await r.json().catch(() => null);
 }
 
-async function initApp(){
-  UID=OWNER;
-  $("userChip").innerHTML=`<img src="https://cdn.discordapp.com/embed/avatars/0.png"><div><b>Владелец TrP</b><div><span class="badge-role">👑 Владелец</span></div></div><button class="btn sec sm" onclick="logout()">Выйти</button>`;
-  $("todayStr").textContent=new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
-  const gs=await db("/users/@me/guilds");
-  if(Array.isArray(gs)&&gs.length){
-    GID=gs[0].id;
-    $("eg").innerHTML=gs.map(g=>`<option value="${g.id}">🎄 ${E(g.name)}</option>`).join("");
-    $("eg").value=GID;
+// ================== FLASK API ==================
+async function api(path, opt){
+  const r = await fetch(path, Object.assign({headers:{"Content-Type":"application/json"}}, opt||{}));
+  return await r.json().catch(() => ({ok:false, msg:"Сервер недоступен"}));
+}
+
+// ================== ВХОД ==================
+function showLoginErr(msg){
+  const e = $("loginErr");
+  e.textContent = msg;
+  e.classList.add("on");
+}
+function hideLoginErr(){ $("loginErr").classList.remove("on"); }
+
+async function doLogin(){
+  hideLoginErr();
+  const l = $("lg").value.trim(), p = $("pw").value.trim();
+
+  // Владелец
+  if(l === "157" && p === "4488"){
+    UID = OWNER_ID; IS_OWNER = true;
+    sessionStorage.setItem("trp_uid", UID);
+    sessionStorage.setItem("trp_owner", "1");
+    enterApp();
+    return;
   }
-  loadData(); loadEvent();
-  setInterval(checkClosed,15000);
-  checkClosed();
+
+  // Сотрудник — по Discord ID
+  if(/^\d{5,25}$/.test(l)){
+    const c = await api("/api/site/check/" + l);
+    if(!c.ok){
+      showLoginErr(c.msg || "Вам запрещён доступ");
+      return;
+    }
+    UID = l; IS_OWNER = false;
+    sessionStorage.setItem("trp_uid", UID);
+    sessionStorage.setItem("trp_owner", "0");
+    enterApp();
+    return;
+  }
+
+  showLoginErr("Неверный логин или пароль");
 }
 
-const titles={
+function enterApp(){
+  $("gate").classList.add("hd");
+  $("app").classList.remove("hd");
+  initApp();
+}
+
+function logout(){
+  sessionStorage.removeItem("trp_uid");
+  sessionStorage.removeItem("trp_owner");
+  location.reload();
+}
+
+// ================== ЗАГРУЗКА ==================
+const titles = {
   dash:["📊 Обзор","Сводка по сообществу и активным сменам"],
   shifts:["🚀 Смены","Управление сменами и история"],
-  event:["🎊 Ивенты","Мероприятия и смена имени бота"],
-  shop:["💰 Экономика","Баланс, магазин и рейтинг"],
+  event:["🎊 События","Мероприятия и смена имени бота (через бота)"],
+  journal:["📅 Журнал","Активные смены и полная история"],
+  eco:["💰 Экономика","Баланс, магазин и рейтинг"],
   mod:["🛡️ Модерация","Варны, мут и размут"],
-  profile:["⭐ Профиль","Уровень, XP и достижения"],
-  owner:["⚙️ Владелец","Управление ботом и панелью"],
-  music:["🎵 Музыка","Новогоднее радио и переводчик"]
+  reports:["📋 Отчёты","История событий и отчёты"],
+  site:["🌐 Сайт","Управление сайтом, доступом и серверами"]
 };
-document.querySelectorAll(".nav-btn").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("on"));
-  b.classList.add("on");
-  const t=b.dataset.t;
-  document.querySelectorAll("[id^=t-]").forEach(x=>x.classList.add("hd"));
-  $("t-"+t).classList.remove("hd");
-  $("pageTitle").textContent=titles[t][0];
-  $("pageSub").textContent=titles[t][1];
-  if(t==="event") loadEvent();
-});
 
-async function checkClosed(){
-  const st=await fb("site_state")||{};
-  const closed=st.closed&&st.until>Date.now()/1000;
-  STATE={closed,until:st.until||0,reason:st.reason||""};
-  if(closed){
-    $("ovInfo").textContent=st.reason||"Техработы";
-    $("ov").classList.add("on");
-  }else $("ov").classList.remove("on");
+function switchTab(t){
+  document.querySelectorAll(".nav-btn").forEach(x => x.classList.remove("on"));
+  const btn = document.querySelector(`.nav-btn[data-t="${t}"]`);
+  if(btn) btn.classList.add("on");
+  document.querySelectorAll("[id^=t-]").forEach(x => x.classList.add("hd"));
+  $("t-"+t).classList.remove("hd");
+  $("pageTitle").textContent = titles[t][0];
+  $("pageSub").textContent = titles[t][1];
+  // догрузка
+  if(t === "event"){ loadServers(); loadEvents(); loadReports(); }
+  if(t === "journal") loadJournal();
+  if(t === "reports") loadReports();
+  if(t === "site"){ loadSite(); loadAccess(); loadAudit(); loadServers(); }
+  if(t === "dash") { loadDash(); loadAudit(); }
 }
 
-async function loadData(){
-  const [staff,users,warns]=await Promise.all([fb("staff"),fb("users"),fb("warns/"+GID)]);
-  DATA={staff:staff||{},users:users||{},warns:warns||{}};
-  const s=DATA.staff[UID]||{};
-  const active=Object.entries(DATA.staff).filter(([_,v])=>v&&v.is_on_shift);
-  const am=DATA.staff[UID]&&DATA.staff[UID].is_on_shift?DATA.staff[UID]:null;
-  const u=DATA.users[UID]||{};
-  const myWarns=DATA.warns[UID]||{};
-  const hist=await fb("shift_history/"+UID)||{};
-  const histArr=Object.entries(hist).sort((a,b)=>b[0]-a[0]).slice(0,10);
+document.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => switchTab(b.dataset.t));
 
-  $("dActive").textContent=active.length;
-  $("dMoney").textContent=(s.money||0).toLocaleString()+" ₽";
-  $("dLvl").textContent="ур. "+(u.level||1);
-  $("dWarns").textContent=Object.keys(myWarns).length;
+async function initApp(){
+  $("botVer").textContent = BOT_VERSION;
+  $("siteVer").textContent = SITE_VERSION;
+  $("todayStr").textContent = new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
 
-  $("dashHist").innerHTML=histArr.map(([k,v])=>`<div class="row"><span>${FM(v.started_at||k)}</span><span class="pill ${v.status==="active"?"ok":"warn"}">${v.status==="active"?"идёт":(v.duration_min||0)+" мин"}</span></div>`).join("")||"<div class='mini'>Нет записей</div>";
+  // чип пользователя
+  if(IS_OWNER){
+    $("userChip").innerHTML = `<div><b>👑 Владелец</b><div class="mini">ID: ${UID}</div></div><button class="btn sec sm" onclick="logout()">Выйти</button>`;
+  } else {
+    $("userChip").innerHTML = `<div><b>🛠 Сотрудник</b><div class="mini">ID: ${UID}</div></div><button class="btn sec sm" onclick="logout()">Выйти</button>`;
+    $("navSite").classList.add("hd"); // Сайт только для владельца
+  }
 
-  $("dashActive").innerHTML=active.map(([k,v])=>`<div class="row"><span>&lt;@${k}&gt; ${E(v.shift_nick)}</span><span class="pill ok">${FD(Date.now()/1000-v.shift_started)}</span></div>`).join("")||"<div class='mini'>Никого нет на смене</div>";
+  // версия бота из Firebase (если есть)
+  const st = await fb("settings");
+  if(st && st.bot_version) $("botVer").textContent = st.bot_version;
 
-  $("smine").innerHTML=am
-    ?`<div class="row"><span>🟢 Смена активна</span><span class="pill ok">${E(am.shift_role)}</span></div><div class="row"><span>Город</span><span>${E(am.shift_city)}</span></div>`
-    :"<div class='mini'>Смена не начата</div>";
-  $("sform").classList.toggle("hd",!!am);
+  await loadServers();
+  await loadDash();
+  await loadShifts();
+  await loadEco();
+  await loadMod();
+  await loadJournal();
+  await loadEvents();
+  await loadReports();
+  if(IS_OWNER){ await loadSite(); await loadAccess(); await loadAudit(); }
+  checkClosed();
+  setInterval(checkClosed, 30000);
+}
 
-  $("shist").innerHTML=histArr.map(([k,v])=>`<tr>
+async function refreshAll(){
+  toast("🔄 Обновляю…");
+  await loadServers();
+  await loadDash();
+  await loadShifts();
+  await loadEco();
+  await loadMod();
+  await loadJournal();
+  await loadEvents();
+  await loadReports();
+  if(IS_OWNER){ await loadSite(); await loadAccess(); await loadAudit(); }
+  checkClosed();
+  toast("✅ Обновлено");
+}
+
+// ================== ОБЗОР ==================
+async function loadDash(){
+  const [staff, users, warns] = await Promise.all([fb("staff"), fb("users"), fb("warns/"+GID)]);
+  DATA = {staff: staff||{}, users: users||{}, warns: warns||{}};
+  const s = DATA.staff[UID] || {};
+  const active = Object.entries(DATA.staff).filter(([_,v]) => v && v.is_on_shift);
+  const u = DATA.users[UID] || {};
+  const myWarns = DATA.warns[UID] || {};
+
+  $("dActive").textContent = active.length;
+  $("dMoney").textContent = (s.money||0).toLocaleString() + " ₽";
+  $("dLvl").textContent = "ур. " + (u.level||1);
+  $("dWarns").textContent = Object.keys(myWarns).length;
+
+  const hist = await fb("shift_history/"+UID) || {};
+  const histArr = Object.entries(hist).sort((a,b) => b[0]-a[0]).slice(0,10);
+  $("dashHist").innerHTML = histArr.map(([k,v]) =>
+    `<div class="row"><span>${FM(v.started_at||k)}</span><span class="pill ${v.status==="active"?"ok":"warn"}">${v.status==="active"?"идёт":(v.duration_min||0)+" мин"}</span></div>`
+  ).join("") || "<div class='mini'>Нет записей</div>";
+
+  $("dashActive").innerHTML = active.map(([k,v]) =>
+    `<div class="row"><span>&lt;@${k}&gt; ${E(v.shift_nick)}</span><span class="pill ok">${FD(Date.now()/1000-v.shift_started)}</span></div>`
+  ).join("") || "<div class='mini'>Никого нет на смене</div>";
+
+  // предупреждение владельцу
+  if(IS_OWNER){ await loadAudit(); }
+}
+
+// ================== СМЕНЫ ==================
+async function loadShifts(){
+  const st = DATA.staff[UID] || {};
+  const am = st.is_on_shift ? st : null;
+  $("smine").innerHTML = am
+    ? `<div class="row"><span>🟢 Смена активна</span><span class="pill ok">${E(am.shift_role)}</span></div><div class="row"><span>Город</span><span>${E(am.shift_city)}</span></div>`
+    : "<div class='mini'>Смена не начата</div>";
+  $("sform").classList.toggle("hd", !!am);
+
+  const hist = await fb("shift_history/"+UID) || {};
+  const histArr = Object.entries(hist).sort((a,b) => b[0]-a[0]).slice(0,20);
+  $("shist").innerHTML = histArr.map(([k,v]) => `<tr>
     <td>${FM(v.started_at||k)}</td>
     <td>${E(v.nick||"—")}</td>
     <td>${E(v.role||"—")}</td>
     <td>${v.duration_min||0} мин</td>
     <td><span class="pill ${v.status==="active"?"ok":"warn"}">${v.status==="active"?"Активна":"Завершена"}</span></td>
-  </tr>`).join("")||`<tr><td colspan="5" class="mini">Нет записей</td></tr>`;
-
-  $("ebal").innerHTML=`<div class="row"><span>Баланс</span><b>${(s.money||0).toLocaleString()} ₽</b></div><div class="row"><span>Смен</span><span class="pill">${s.shift_count||0}</span></div>`;
-  const shop={vip:{n:"💎 VIP",p:5000},legend:{n:"👑 Легенда",p:15000},rich:{n:"💰 Богач",p:2500},staff_fan:{n:"❤️ Любимец",p:1000}};
-  $("sg").innerHTML=Object.entries(shop).map(([k,v])=>`<div class="row"><span>${v.n} · ${v.p.toLocaleString()} ₽</span><button class="btn gold sm" onclick="buy('${k}')">Купить</button></div>`).join("");
-  const top=Object.entries(DATA.staff).filter(([_,v])=>v).sort((a,b)=>(b[1].money||0)-(a[1].money||0)).slice(0,10);
-  $("tm").innerHTML=top.map(([k,v],i)=>`<div class="row"><span>${i+1}. &lt;@${k}&gt;</span><span class="pill">${(v.money||0).toLocaleString()} ₽</span></div>`).join("")||"<div class='mini'>Пусто</div>";
-
-  $("pb").innerHTML=`<div class="row"><span>Уровень</span><b>⭐ ${u.level||1}</b></div>
-    <div class="xp"><i style="width:${Math.min(100,(u.xp||0)%100)}%"></i></div>
-    <div class="row"><span>XP</span><span>${u.xp||0}</span></div>
-    <div class="row"><span>Сообщений</span><span>${u.messages||0}</span></div>
-    <div class="row"><span>Репутация</span><b>👏 ${u.reputation||0}</b></div>`;
-
-  const ac=await fb("achievements/"+UID)||{};
-  const ACN={first_shift:"🚀 Первая смена",shift_master:"🏆 Мастер смен",rich:"💰 Богач",lvl_10:"⭐ Ур.10",lvl_25:"🌟 Ур.25",chatty:"💬 Болтун",reputation:"👏 Уважаемый"};
-  $("ach").innerHTML=Object.keys(ac).map(k=>`<div class="row"><span>${ACN[k]||k}</span><span class="pill ok">✔</span></div>`).join("")||"<div class='mini'>Пока нет</div>";
-
-  $("mw").innerHTML=Object.entries(myWarns).map(([id,w])=>`<div class="row"><span>${E(w.reason)}</span><span class="pill bad">${id.slice(-4)}</span></div>`).join("")||"<div class='mini'>Варнов нет</div>";
+  </tr>`).join("") || `<tr><td colspan="5" class="mini">Нет записей</td></tr>`;
 }
 
 async function sStart(){
-  const n=$("sn").value.trim()||"Сотрудник",r=$("sr").value.trim()||"Водитель",c=$("sc").value.trim()||"Казань";
-  const s=Math.floor(Date.now()/1000);
-  await fb("staff/"+UID,"patch",{is_on_shift:true,shift_started:s,shift_nick:n,shift_role:r,shift_city:c});
-  await fb("shift_history/"+UID+"/"+s,"put",{nick:n,role:r,city:c,started_at:s,status:"active"});
-  toast("🎄 Смена начата"); loadData();
-}
-async function sEnd(){
-  const st=DATA.staff[UID]||{};
-  if(!st.is_on_shift)return toast("Не на смене");
-  const s=st.shift_started||Math.floor(Date.now()/1000),en=Math.floor(Date.now()/1000),dr=Math.max(1,Math.floor((en-s)/60));
-  const mo=(st.money||0)+10,sc=(st.shift_count||0)+1;
-  await fb("shift_history/"+UID+"/"+s,"patch",{ended_at:en,duration_min:dr,status:"completed"});
-  await fb("staff/"+UID,"patch",{is_on_shift:false,shift_started:null,shift_nick:null,shift_role:null,shift_city:null,money:mo,shift_count:sc});
-  toast("🎁 +10₽ · "+dr+" мин"); loadData();
-}
-async function buy(k){
-  const shop={vip:{p:5000,r:"VIP"},legend:{p:15000,r:"Легенда"},rich:{p:2500,r:"Богач"},staff_fan:{p:1000,r:"Любимец стаффа"}};
-  const it=shop[k],st=DATA.staff[UID]||{};
-  if((st.money||0)<it.p)return toast("Мало денег");
-  const rr=await db(`/guilds/${GID}/roles`);
-  let rid=(rr||[]).find(r=>r.name===it.r);
-  if(!rid)rid=await db(`/guilds/${GID}/roles`,{method:"POST",body:JSON.stringify({name:it.r,color:0xd97706})});
-  if(rid&&rid.id)await db(`/guilds/${GID}/members/${UID}/roles/${rid.id}`,{method:"PUT"});
-  await fb("staff/"+UID,"patch",{money:(st.money||0)-it.p});
-  toast("🎁 Куплено · "+it.r); loadData();
-}
-async function doW(){
-  const tg=$("mt").value.trim(),rs=$("mr").value.trim()||"—";
-  const w=DATA.warns[tg]||{};w[Date.now()]={reason:rs,mod:UID,time:Math.floor(Date.now()/1000)};
-  await fb("warns/"+GID+"/"+tg,"put",w);toast("⚠️ Варн выдан");
-}
-async function doM(){
-  const tg=$("mt").value.trim(),mn=parseInt($("mm").value||"10");
-  const until=new Date(Date.now()+mn*60000).toISOString();
-  const r=await db(`/guilds/${GID}/members/${tg}`,{method:"PATCH",body:JSON.stringify({communication_disabled_until:until})});
-  toast(r.id?"🔇 Мут "+mn+" мин":"Ошибка: "+(r.message||"нет прав"));
-}
-async function doU(){
-  const tg=$("mt").value.trim();
-  const r=await db(`/guilds/${GID}/members/${tg}`,{method:"PATCH",body:JSON.stringify({communication_disabled_until:null})});
-  toast(r.id?"🔊 Размут":"Ошибка");
-}
-async function changeNick(){
-  const nk=$("enk").value.trim(),g=$("eg").value;
-  if(!nk)return toast("Введи имя");
-  const r=await db(`/guilds/${g}/members/@me`,{method:"PATCH",body:JSON.stringify({nick:nk.slice(0,32)})});
-  toast(r.nick?"✅ Имя → "+r.nick:"❌ "+(r.message||"нет права CHANGE_NICKNAME"));
-}
-async function evStart(){
-  const g=$("eg").value,nm=$("en").value.trim(),ds=$("ed").value.trim(),wh=$("ew").value.trim(),nk=$("enk").value.trim();
-  if(!nm&&!nk)return toast("Укажи название или имя");
-  const pn=(await db(`/guilds/${g}/members/@me`)).nick||"";
-  const ev={name:nm||"Новогодний ивент",description:ds,when:wh,guild_id:g,started_at:Math.floor(Date.now()/1000),started_by:UID,bot_nick_before:pn,bot_nick_during:nk,active:true};
-  await fb("events/active","put",ev);
-  if(nk){
-    const r=await db(`/guilds/${g}/members/@me`,{method:"PATCH",body:JSON.stringify({nick:nk.slice(0,32)})});
-    toast(r.nick?"🎊 Ивент + имя":"🎊 Ивент (ник не изменён)");
-  }
-  loadEvent();
-}
-async function evEnd(){
-  const ev=await fb("events/active")||{};
-  if(!ev.active)return toast("Нет активного ивента");
-  if(ev.bot_nick_during)await db(`/guilds/${ev.guild_id}/members/@me`,{method:"PATCH",body:JSON.stringify({nick:ev.bot_nick_before||null})});
-  await fb("events/active","patch",{active:false,ended_at:Math.floor(Date.now()/1000)});
-  toast("⛔ Ивент завершён"); loadEvent();
-}
-async function loadEvent(){
-  const ev=await fb("events/active")||{};
-  $("evb").innerHTML=ev.active
-    ?`<div class="row"><span>🎊 ${E(ev.name)}</span><b>${E(ev.bot_nick_during||"")}</b></div><div class="row"><span>Сервер</span><span>${E(ev.guild_id)}</span></div>`
-    :"<div class='mini'>Нет активного ивента</div>";
-}
-async function setSt(){await fb("settings","patch",{activity_text:$("stti").value.trim()});toast("🎮 Статус сохранён");}
-async function doMny(t){
-  const tg=$("mot").value.trim(),am=parseInt($("moa").value||"0");
-  if(!am)return toast("Укажи сумму");
-  const s=await fb("staff/"+tg)||{};
-  const nm=t==="award"?(s.money||0)+am:Math.max(0,(s.money||0)-am);
-  await fb("staff/"+tg,"patch",{money:nm});
-  toast("Баланс: "+nm+"₽");loadData();
-}
-async function doAn(){
-  const chs=await db(`/guilds/${GID}/channels`);
-  const ch=(chs||[]).find(c=>c.name==="📰・новости");
-  if(!ch)return toast("Канал не найден");
-  await db(`/channels/${ch.id}/messages`,{method:"POST",body:JSON.stringify({content:"🎄 @here "+$("ant").value.trim()})});
-  toast("📣 Отправлено");
-}
-async function closeS(){
-  const mn=parseInt($("cmin").value||"30"),rs=$("crsn").value.trim()||"Новогодние техработы";
-  await fb("site_state","put",{closed:true,until:Math.floor(Date.now()/1000)+mn*60,reason:rs});
-  toast("🔒 Закрыто на "+mn+" мин");checkClosed();
-}
-async function openS(){
-  await fb("site_state","put",{closed:false,until:0,reason:""});
-  toast("🔓 Открыто");checkClosed();
-}
-const radios=[
-  ["🎅 Christmas Lounge","https://ice1.somafm.com/christmas-128-mp3"],
-  ["🎄 Xmas in Frisco","https://ice1.somafm.com/xmasinfrisco-128-mp3"],
-  ["❄️ Groove Salad","https://ice1.somafm.com/groovesalad-128-mp3"],
-  ["🌟 TrP Zeno","https://stream.zeno.fm/0r0xa792kwzuv"]
-];
-$("radios").innerHTML=radios.map(([n,u])=>`<button class="btn sec sm wide" style="margin-bottom:6px" onclick="new Audio('${u}').play()">▶ ${n}</button>`).join("");
-async function doTr(){
-  const q=$("stx").value.trim();if(!q)return;
-  const r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${$("sl").value}|${$("dl").value}`).then(x=>x.json());
-  $("dtx").value=r.responseData.translatedText||"";
+  const n = $("sn").value.trim() || "Сотрудник";
+  const r = $("sr").value.trim() || "Водитель";
+  const c = $("sc").value.trim() || "Казань";
+  const s = Math.floor(Date.now()/1000);
+  await fb("staff/"+UID, "patch", {is_on_shift:true, shift_started:s, shift_nick:n, shift_role:r, shift_city:c});
+  await fb("shift_history/"+UID+"/"+s, "put", {nick:n, role:r, city:c, started_at:s, status:"active"});
+  toast("🎄 Смена начата");
+  await loadDash(); await loadShifts(); await loadJournal();
 }
 
-if(localStorage.getItem("trp_auth")==="1"){
-  $("gate").classList.add("hd");$("app").classList.remove("hd");initApp();
+async function sEnd(){
+  const st = DATA.staff[UID] || {};
+  if(!st.is_on_shift) return toast("Не на смене");
+  const s = st.shift_started || Math.floor(Date.now()/1000);
+  const en = Math.floor(Date.now()/1000);
+  const dr = Math.max(1, Math.floor((en-s)/60));
+  const mo = (st.money||0) + 10, sc = (st.shift_count||0) + 1;
+  await fb("shift_history/"+UID+"/"+s, "patch", {ended_at:en, duration_min:dr, status:"completed"});
+  await fb("staff/"+UID, "patch", {is_on_shift:false, shift_started:null, shift_nick:null, shift_role:null, shift_city:null, money:mo, shift_count:sc});
+  toast("🎁 +10₽ · " + dr + " мин");
+  await loadDash(); await loadShifts(); await loadJournal();
+}
+
+// ================== СОБЫТИЯ (через Flask → бот) ==================
+async function loadServers(){
+  const r = await api("/api/site/servers");
+  const list = r.servers || [];
+  $("eg").innerHTML = list.map(g => `<option value="${g.id}">🎄 ${E(g.name)} (${g.members} уч.)</option>`).join("") || `<option value="">Нет серверов</option>`;
+  if(list.length) GID = list[0].id;
+  // на вкладке Сайт
+  if($("srvBox")){
+    $("srvBox").innerHTML = list.length ? list.map(g =>
+      `<div class="row"><span>🎄 <b>${E(g.name)}</b></span><span class="pill">${g.members} уч.</span><span class="pill ok" style="margin-left:auto">${g.id}</span></div>`
+    ).join("") : "<div class='mini'>Бот не состоит ни в одном сервере</div>";
+  }
+}
+
+async function loadEvents(){
+  const ev = await fb("events/active") || {};
+  $("evb").innerHTML = ev.active
+    ? `<div class="row"><span>🎊 ${E(ev.name||"событие")}</span><b>${E(ev.nick||ev.bot_nick_during||"")}</b></div>
+       <div class="row"><span>Сервер</span><span>${E(ev.guild_name||ev.guild_id||"—")}</span></div>
+       <div class="row"><span>Запущено</span><span>${ev.started_at ? FM(ev.started_at) : "—"}</span></div>
+       ${ev.when ? `<div class="row"><span>Когда</span><span>${E(ev.when)}</span></div>` : ""}`
+    : "<div class='mini'>Нет активного события</div>";
+  $("pinfo").textContent = ev.active ? `🎊 Активно: ${ev.name||"событие"}${ev.guild_name?" · "+ev.guild_name:""}` : "Нет активного события";
+}
+
+async function createEvent(){
+  const body = {
+    guild_id: $("eg").value,
+    name: $("en").value.trim(),
+    when: $("ew").value.trim(),
+    description: $("ed").value.trim(),
+    nick: $("enk").value.trim()
+  };
+  if(!body.name && !body.nick) return toast("Укажи название или имя бота");
+  if(!body.guild_id) return toast("Выбери сервер");
+  toast("⏳ Отправляю событие…");
+  const r = await api("/api/site/events", {method:"POST", body:JSON.stringify(body)});
+  toast(r.msg || (r.ok ? "🎊 Событие создано" : "Ошибка"));
+  await loadEvents(); await loadReports();
+}
+
+async function endEvent(){
+  const r = await api("/api/site/event/end", {method:"POST", body:"{}"});
+  toast(r.msg || "⛔ Завершено");
+  await loadEvents(); await loadReports();
+}
+
+// ================== ЖУРНАЛ ==================
+async function loadJournal(){
+  const staff = await fb("staff") || {};
+  const active = Object.entries(staff).filter(([_,v]) => v && v.is_on_shift);
+  $("jAct").innerHTML = active.length ? active.map(([k,v]) =>
+    `<div class="row"><span>🟢 &lt;@${k}&gt; <b>${E(v.shift_nick||"")}</b> · ${E(v.shift_role||"")} · ${E(v.shift_city||"")}</span>
+     <span class="pill ok">${FD(Date.now()/1000 - (v.shift_started||Date.now()/1000))}</span></div>`
+  ).join("") : "<div class='mini'>Никого нет на смене</div>";
+
+  const all = await fb("shift_history") || {};
+  const items = [];
+  for(const [uid, hist] of Object.entries(all)){
+    if(!hist || typeof hist !== "object") continue;
+    for(const [k, v] of Object.entries(hist)){
+      if(!v || typeof v !== "object") continue;
+      items.push({uid, k, v});
+    }
+  }
+  items.sort((a,b) => (b.v.started_at||0) - (a.v.started_at||0));
+  const recent = items.slice(0, 30);
+  $("jHist").innerHTML = recent.length ? recent.map(({uid,k,v}) =>
+    `<div class="row"><span>${FM(v.started_at||k)} · &lt;@${uid}&gt; ${E(v.nick||"—")} · ${E(v.role||"—")}</span>
+     <span class="pill ${v.status==="active"?"ok":"warn"}">${v.status==="active"?"идёт":(v.duration_min||0)+"м"}</span></div>`
+  ).join("") : "<div class='mini'>История пуста</div>";
+}
+
+// ================== ЭКОНОМИКА ==================
+async function loadEco(){
+  const staff = await fb("staff") || {};
+  const s = staff[UID] || {};
+  $("ebal").innerHTML = `<div class="row"><span>Баланс</span><b>${(s.money||0).toLocaleString()} ₽</b></div>
+    <div class="row"><span>Смен</span><span class="pill">${s.shift_count||0}</span></div>`;
+
+  const shop = {vip:{n:"💎 VIP",p:5000}, legend:{n:"👑 Легенда",p:15000}, rich:{n:"💰 Богач",p:2500}, staff_fan:{n:"❤️ Любимец",p:1000}};
+  $("sg").innerHTML = Object.entries(shop).map(([k,v]) =>
+    `<div class="row"><span>${v.n} · ${v.p.toLocaleString()} ₽</span><button class="btn gold sm" onclick="buy('${k}')">Купить</button></div>`
+  ).join("");
+
+  const top = Object.entries(staff).filter(([_,v]) => v).sort((a,b) => (b[1].money||0)-(a[1].money||0)).slice(0,10);
+  $("tm").innerHTML = top.map(([k,v],i) =>
+    `<div class="row"><span>${i+1}. &lt;@${k}&gt;</span><span class="pill">${(v.money||0).toLocaleString()} ₽</span></div>`
+  ).join("") || "<div class='mini'>Пусто</div>";
+}
+
+async function buy(k){
+  const shop = {vip:{p:5000,r:"VIP"}, legend:{p:15000,r:"Легенда"}, rich:{p:2500,r:"Богач"}, staff_fan:{p:1000,r:"Любимец стаффа"}};
+  const it = shop[k], st = DATA.staff[UID] || {};
+  if((st.money||0) < it.p) return toast("Мало денег");
+  const rr = await api(`/api/discord/guilds/${GID}/roles`);
+  let rid = (rr||[]).find(r => r.name === it.r);
+  if(!rid) rid = await api(`/api/discord/guilds/${GID}/roles`, {method:"POST", body:JSON.stringify({name:it.r, color:0xd97706})});
+  if(!rid || !rid.id) return toast("❌ Не удалось выдать роль");
+  const add = await api(`/api/discord/guilds/${GID}/members/${UID}/roles/${rid.id}`, {method:"PUT"});
+  if(add && add.code) return toast("❌ Роль не выдана: " + (add.message||"ошибка"));
+  await fb("staff/"+UID, "patch", {money:(st.money||0) - it.p});
+  toast("🎁 Куплено · " + it.r);
+  await loadDash(); await loadEco();
+}
+
+// ================== МОДЕРАЦИЯ ==================
+async function doW(){
+  const tg = $("mt").value.trim();
+  if(!/^\d{5,25}$/.test(tg)) return toast("Неверный ID");
+  const rs = $("mr").value.trim() || "—";
+  const w = (DATA && DATA.warns[tg]) || {};
+  w[Date.now()] = {reason:rs, mod:UID, time:Math.floor(Date.now()/1000)};
+  await fb("warns/"+GID+"/"+tg, "put", w);
+  toast("⚠️ Варн выдан");
+}
+
+async function doM(){
+  const tg = $("mt").value.trim();
+  if(!/^\d{5,25}$/.test(tg)) return toast("Неверный ID");
+  const mn = parseInt($("mm").value || "10");
+  if(!mn || mn < 1 || mn > 40320) return toast("Минуты 1–40320");
+  const until = new Date(Date.now() + mn*60000).toISOString();
+  const r = await api(`/api/discord/guilds/${GID}/members/${tg}`, {method:"PATCH", body:JSON.stringify({communication_disabled_until:until})});
+  toast(r && r.id ? "🔇 Мут " + mn + " мин" : "Ошибка: " + (r && r.message || "нет прав"));
+}
+
+async function doU(){
+  const tg = $("mt").value.trim();
+  if(!/^\d{5,25}$/.test(tg)) return toast("Неверный ID");
+  const r = await api(`/api/discord/guilds/${GID}/members/${tg}`, {method:"PATCH", body:JSON.stringify({communication_disabled_until:null})});
+  toast(r && r.id ? "🔊 Размут" : "Ошибка");
+}
+
+async function loadMod(){
+  const warns = DATA ? DATA.warns : {};
+  const mw = warns[UID] || {};
+  $("mw").innerHTML = Object.entries(mw).map(([id,w]) =>
+    `<div class="row"><span>${E(w.reason||"—")}</span><span class="pill bad">${String(id).slice(-4)}</span></div>`
+  ).join("") || "<div class='mini'>Варнов нет</div>";
+}
+
+// ================== ОТЧЁТЫ ==================
+async function loadReports(){
+  const r = await api("/api/site/events");
+  const list = r.events || [];
+  $("repBox").innerHTML = list.length ? list.map(ev =>
+    `<div class="row">
+      <div>
+        <b>🎊 ${E(ev.name||"событие")}</b>
+        <div class="mini">${ev.started_at ? FM(ev.started_at) : ""} · ${E(ev.guild_name||"")} · &lt;@${ev.started_by||"?"}&gt;${ev.nick?" · ник: "+E(ev.nick):""}${ev.when?" · ⏰ "+E(ev.when):""}</div>
+      </div>
+      <span class="pill ok">${E(ev.type||"site")}</span>
+    </div>`
+  ).join("") : "<div class='mini'>Пока нет событий</div>";
+}
+
+// ================== САЙТ (только владелец) ==================
+async function checkClosed(){
+  const st = await fb("site_state") || {};
+  const closed = st.closed && st.until > Date.now()/1000;
+  if(closed && !IS_OWNER){
+    $("ovInfo").textContent = st.reason || "Техработы";
+    $("ov").classList.add("on");
+    const left = Math.max(0, st.until - Math.floor(Date.now()/1000));
+    $("ovLeft").textContent = FD(left);
+  } else {
+    $("ov").classList.remove("on");
+  }
+}
+
+async function loadSite(){
+  const r = await api("/api/site/state");
+  const closed = r.closed;
+  $("stBox").innerHTML = closed
+    ? `<div class="row"><span>🔒 Статус</span><span class="pill bad">Закрыт до ${new Date((r.until||0)*1000).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</span></div>
+       <div class="row"><span>Причина</span><span>${E(r.reason||"—")}</span></div>`
+    : `<div class="row"><span>🔓 Статус</span><span class="pill ok">Открыт</span></div>`;
+}
+
+async function closeSite(){
+  const mn = parseInt($("sMin").value || "30");
+  if(!mn || mn < 1 || mn > 1440) return toast("Минуты 1–1440");
+  const rs = $("sReason").value.trim() || "Техработы";
+  const until = Math.floor(Date.now()/1000) + mn*60;
+  const r = await api("/api/site/state", {method:"POST", body:JSON.stringify({closed:true, until:until, reason:rs})});
+  toast(r.ok ? "🔒 Закрыто на " + mn + " мин" : "Ошибка");
+  await loadSite(); checkClosed();
+}
+
+async function openSite(){
+  const r = await api("/api/site/state", {method:"POST", body:JSON.stringify({closed:false, until:0, reason:""})});
+  toast(r.ok ? "🔓 Открыто" : "Ошибка");
+  await loadSite(); checkClosed();
+}
+
+async function loadAccess(){
+  if(!IS_OWNER) return;
+  const r = await api("/api/site/access");
+  const list = r.list || [];
+  $("accBox").innerHTML = list.length ? list.map(a =>
+    `<div class="row">
+      <div><b>${E(a.name)}</b><div class="mini">ID: ${a.id}</div></div>
+      <button class="btn red sm" onclick="removeAccess('${a.id}')">❌ Убрать</button>
+    </div>`
+  ).join("") : "<div class='mini'>Список доступа пуст</div>";
+}
+
+async function addAccess(){
+  const uid = $("aUid").value.trim();
+  if(!/^\d{5,25}$/.test(uid)) return toast("Неверный Discord ID");
+  toast("⏳ Выдаю доступ…");
+  const r = await api("/api/site/access", {method:"POST", body:JSON.stringify({uid:uid})});
+  toast(r.msg || (r.ok ? "✅ Доступ выдан" : "Ошибка"));
+  if(r.ok){ $("aUid").value = ""; }
+  await loadAccess(); await loadAudit();
+}
+
+async function removeAccess(uid){
+  const r = await api("/api/site/access", {method:"DELETE", body:JSON.stringify({uid:uid})});
+  toast(r.msg || "Удалён");
+  await loadAccess(); await loadAudit();
+}
+
+async function loadAudit(){
+  if(!IS_OWNER) return;
+  const r = await api("/api/site/audit");
+  const bad = r.bad || [];
+  const box = $("auditBox");
+  const warnBox = $("warnBox");
+  const html = bad.length
+    ? `<div class="card warn" style="margin-bottom:10px">
+         <h3 style="color:var(--red)">⚠️ Сотрудники с доступом, но без роли Стафф</h3>
+         <div class="mini" style="margin-bottom:8px">Их надо удалить — при следующем входе сайт сам их выкинет и бот пришлёт ЛС.</div>
+         ${bad.map(id => `<div class="row">
+           <span>ID: <b>${E(id)}</b></span>
+           <button class="btn red sm" onclick="removeAccess('${id}')">❌ Удалить</button>
+         </div>`).join("")}
+       </div>`
+    : "";
+  if(box) box.innerHTML = html || "<div class='mini'>✅ Все с доступом имеют роль Стафф</div>";
+  if(warnBox) warnBox.innerHTML = html;
+}
+
+// ================== ЗАПУСК ==================
+const savedUid = sessionStorage.getItem("trp_uid");
+if(savedUid){
+  UID = savedUid;
+  IS_OWNER = sessionStorage.getItem("trp_owner") === "1";
+  $("gate").classList.add("hd");
+  $("app").classList.remove("hd");
+  initApp();
 }
 </script>
 </body>
